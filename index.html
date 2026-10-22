@@ -2129,7 +2129,11 @@ ACT.saveGoal = function () {
   var g = { type: modalVal("glType"), minutes: Math.max(5, parseInt(modalVal("glMin"), 10) || 30), hour: parseInt(modalVal("glHour"), 10), email: modalVal("glEmail").trim(), enabled: el("glOn").checked, ts: Date.now() };
   if (g.enabled && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g.email)) return toast("Vui lòng nhập email hợp lệ để nhận nhắc nhở");
   S.ud.goal = g; Sync.touch();
-  if (Backend.mode === "gas") Backend.call("setGoal", { phone: S.profile.phone, goal: g }).then(function () { Sync.push(); }).catch(function () {});
+  // 22/10/2026: báo rõ nếu chưa lưu được lên máy chủ (trước đây lỗi bị bỏ qua -> máy chủ vẫn giữ trạng thái bật nhắc cũ)
+  if (Backend.mode === "gas") Backend.call("setGoal", { phone: S.profile.phone, goal: g }).then(function () { Sync.push(); }).catch(function (e) {
+    if (e && /session_/.test(e.code || "")) return;
+    toast("Chưa lưu được cài đặt nhắc học lên máy chủ (" + (navigator.onLine === false ? "mất kết nối mạng" : "lỗi kết nối") + "). Vui lòng mở lại Mục tiêu & nhắc học và bấm Lưu.");
+  });
   if (g.email && !S.profile.email) { S.profile.email = g.email; lsSet("gnp:profile", S.profile); }
   logEvent("dat_muc_tieu", g.type + ":" + g.minutes);
   closeModal(); if (S.view !== "exam") render(); toast("Đã lưu mục tiêu học tập");
