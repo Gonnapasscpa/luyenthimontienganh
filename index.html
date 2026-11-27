@@ -2343,6 +2343,7 @@ function startSession(p, fresh) {
   loadLocalUD();
   go("home");
   Sync.pull().then(function () { if (S.view === "home") render(); loadNotices(); });
+  draftsPull().then(function (ch) { if (ch && S.view === "home") render(); });   // 27/11/2026: bài làm dở từ thiết bị khác
   if (isTrial() && Backend.mode === "gas") Backend.call("getTrialConfig", {}).then(function (r) {
     TRIAL.years = (r.years || TRIAL.years).map(String); if (r.features) applyTrialFeatures(r.features); if (S.view === "home") render();
   }).catch(function () {});
@@ -2592,7 +2593,73 @@ function getDrafts() {
   return m;
 }
 function draftList() { var m = getDrafts(); return Object.keys(m).map(function (k) { return m[k]; }).filter(function (d) { return d && d.def; }).sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); }); }
-function dropDraft(key) { var m = getDrafts(); delete m[key]; lsSet(draftsKey(), m); }
+function dropDraft(key) { var m = getDrafts(); delete m[key]; lsSet(draftsKey(), m); var dl = draftDel(); dl[key] = Date.now(); lsSet(draftDelKey(), dl); draftsPushSoon(true); }
+// ---- 27/11/2026: đồng bộ bài làm dở lên máy chủ (userKVSet "drafts") để làm tiếp được trên thiết bị khác
+function draftDelKey() { return "gnp:draftsDel:" + (S.profile ? S.profile.phone : "anon"); }
+function draftDel() { var d = lsGet(draftDelKey(), null) || {}, lim = Date.now() - 30 * 864e5; Object.keys(d).forEach(function (k) { if (d[k] < lim) delete d[k]; }); return d; }
+// lưu gọn: đề theo năm / đề admin tạo chỉ cần mã đề; đề ngẫu nhiên / mức độ / test nhanh lưu mã câu từng phần
+function packDraft(d) {
+  var def = d.def, p = { key: def.key, mode: def.mode, title: def.title, durationMin: def.durationMin, examId: def.examId || null, mix: def.mix || null };
+  if (def.mode !== "year" && !/^custom:/.test(def.key)) p.parts = compactDef(def);
+  return { def: p, answers: d.answers || {}, flags: d.flags || {}, remain: d.remain, startedAt: d.startedAt, savedAt: d.savedAt || 0 };
+}
+function unpackDraft(x) {
+  var p = x && x.def, def = null; if (!p || !p.key) return null;
+  if (p.mode === "year") { var ex = examById(p.examId); if (ex) def = yearExamDef(ex); }
+  else if (/^custom:/.test(p.key)) { var ce = CUSTOM_EXAMS.filter(function (e) { return "custom:" + e.id === p.key; })[0]; if (ce) def = customExamDef(ce); }
+  else if (Array.isArray(p.parts)) {
+    def = { key: p.key, mode: p.mode, title: p.title, durationMin: p.durationMin, parts: p.parts.map(function (q) {
+      if (q.type !== "section") return q;
+      var its = (q.itemIds || []).map(function (id) { return ITEMS[id]; }).filter(Boolean); if (!its.length) return null;
+      var s = synthSection(q.cat, its, 1, { bank: q.word_bank }); s.heading = q.heading; if (q.instruction) s.instruction = q.instruction; return s;
+    }).filter(Boolean) };
+    if (p.mix) def.mix = p.mix;
+  }
+  if (!def) return null;
+  def.key = p.key;
+  return { def: def, answers: x.answers || {}, flags: x.flags || {}, remain: x.remain, startedAt: x.startedAt, savedAt: x.savedAt || 0 };
+}
+var DraftSync = { t: 0, timer: null };
+function draftSyncOn() { return Backend.mode === "gas" && S.profile && S.profile.sess && S.profile.phone !== "khach"; }
+function draftsPush() {
+  if (!draftSyncOn()) return Promise.resolve();
+  DraftSync.t = Date.now();
+  var m = getDrafts(), out = {};
+  Object.keys(m).forEach(function (k) { if (m[k] && m[k].def) out[k] = packDraft(m[k]); });
+  return Backend.call("userKVSet", { key: "drafts", value: { v: 1, drafts: out, del: draftDel() } }).catch(function () {});
+}
+// ngay = lưu lên máy chủ ngay (thoát, tạm dừng, huỷ, ẩn trang); còn lại tối đa 1 lần / 60 giây khi đang làm bài
+function draftsPushSoon(now) {
+  if (!draftSyncOn()) return;
+  var due = Date.now() + (now ? 0 : Math.max(0, 60000 - (Date.now() - DraftSync.t)));
+  if (DraftSync.timer && DraftSync.due <= due) return;   // đã hẹn lưu sớm hơn -> giữ nguyên
+  clearTimeout(DraftSync.timer); DraftSync.due = due;
+  DraftSync.timer = setTimeout(function () { DraftSync.timer = null; draftsPush(); }, due - Date.now());
+}
+// lấy bài làm dở từ máy chủ, gộp với máy này: mỗi đề giữ bản lưu sau cùng; đề đã nộp/huỷ ở thiết bị khác thì xoá
+function draftsPull() {
+  if (!draftSyncOn()) return Promise.resolve();
+  return Backend.call("userKVGet", { key: "drafts" }).then(function (r) {
+    var v = r && r.value, loc = getDrafts(), del = draftDel(), changed = false, needPush = false;
+    var rd = (v && v.drafts) || {}, rdel = (v && v.del) || {};
+    Object.keys(rdel).forEach(function (k) { if (!(del[k] >= rdel[k])) del[k] = rdel[k]; });
+    Object.keys(rd).forEach(function (k) {
+      var x = rd[k]; if (!x) return;
+      if (del[k] && del[k] >= (x.savedAt || 0)) return;
+      if (loc[k] && (loc[k].savedAt || 0) >= (x.savedAt || 0)) { if ((loc[k].savedAt || 0) > (x.savedAt || 0)) needPush = true; return; }
+      if (S.view === "exam" && S.exam && S.exam.def && S.exam.def.key === k) return;   // đang mở đề này trên máy này
+      var u = unpackDraft(x); if (u) { loc[k] = u; changed = true; }
+    });
+    Object.keys(loc).forEach(function (k) {
+      if (del[k] && del[k] >= (loc[k].savedAt || 0)) { delete loc[k]; changed = true; }
+      else if (!rd[k]) needPush = true;
+    });
+    lsSet(draftDelKey(), del);
+    if (changed) lsSet(draftsKey(), loc);
+    if (needPush || Object.keys(rdel).length !== Object.keys(del).length) draftsPushSoon(true);
+    return changed;
+  }).catch(function () { return false; });
+}
 var SCORE_NOTE = '<div class="notice disclaimer small">' + '<b>Lưu ý:</b> Tính năng chấm điểm trên máy chỉ mang tính chất tham khảo để luyện đề. Kết quả chấm có thể phụ thuộc vào độ linh hoạt của người chấm thi.</div>';
 
 function yearExamDef(ex) {
@@ -2752,8 +2819,10 @@ function examSaveDraft() {
   var keys = Object.keys(m).sort(function (a, b) { return (m[b].savedAt || 0) - (m[a].savedAt || 0); });
   keys.slice(10).forEach(function (k) { delete m[k]; });   // giữ tối đa 10 bài làm dở
   lsSet(draftsKey(), m);
+  draftsPushSoon(false);
 }
 var saveDraftSoon = debounce(examSaveDraft, 800);
+document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && DraftSync.timer) draftsPushSoon(true); });
 
 // ---- hiển thị
 function secHeader(p, num) {
@@ -3000,9 +3069,9 @@ ACT.toggleGapFlag = function (t) {
   t.classList.toggle("on", !!S.exam.flags[id]); updateExamMeta(id); saveDraftSoon();
 };
 ACT.togglePalette = function () { S.paletteCollapsed = !S.paletteCollapsed; var c = el("paletteCells"); if (c) c.classList.toggle("collapsed", S.paletteCollapsed); };
-ACT.pauseExam = function () { S.exam.paused = true; examSaveDraft(); render(); };
+ACT.pauseExam = function () { S.exam.paused = true; examSaveDraft(); draftsPushSoon(true); render(); };
 ACT.resumeExam = function () { S.exam.paused = false; render(); };
-ACT.exitExam = function () { S.exam.paused = true; examSaveDraft(); toast("Đã lưu bài làm. Bạn có thể làm tiếp từ trang chủ."); go("home"); };
+ACT.exitExam = function () { S.exam.paused = true; examSaveDraft(); draftsPushSoon(true); toast("Đã lưu bài làm. Bạn có thể làm tiếp từ trang chủ."); go("home"); };
 ACT.submitExam = function () {
   var c = examCounts();
   var msg = "Bạn đã làm <b>" + c.done + "/" + c.total + "</b> câu." + (c.total - c.done ? " Còn <b>" + (c.total - c.done) + "</b> câu chưa làm." : "") + (c.flags ? " Có <b>" + c.flags + "</b> câu đang gắn cờ." : "") + "<br>Sau khi nộp bài, hệ thống sẽ chấm điểm và hiển thị đáp án, giải thích.";
