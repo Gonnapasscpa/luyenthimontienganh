@@ -4681,7 +4681,7 @@ function admLoad() {
 function admFetch() {
   var a = S.adm;
   var jobs = [adm("adminOverview").then(function (r) { a.ov = r; })];
-  ["baoloi", "dexuat", "gopy"].forEach(function (t) { jobs.push(adm("adminList", { type: t }).then(function (r) { a[t] = r.items; })); });
+  ["baoloi", "dexuat", "gopy"].forEach(function (t) { jobs.push(adm("adminList", { type: t }).then(function (r) { a[t] = admKeepRecent(t, r.items); })); });
   jobs.push(Promise.all([Backend.call("pubGet", { key: "guides" }).catch(function () { return {}; }), adm("adminKVGet", { scope: "adm", key: "guides" }).catch(function () { return {}; })]).then(function (r) {
     var p = r[0].value || {}, q = r[1].value || {}; GUIDES = p; a.guides = { trial: p.trial || "", student: p.student || "", admin: q.admin || "" };
   }));
@@ -4698,6 +4698,29 @@ function admSync() {   // tải lại dữ liệu ở nền, không làm gián �
   }, 1500);
 }
 function admFail(msg) { return function () { toast(msg || "Không lưu được, vui lòng thử lại"); admLoad(); }; }
+// 04/12/2026: đổi trạng thái chắc chắn hơn - (1) máy chủ bận (khoá Apps Script) thì tự thử lại 1 lần sau 3 giây;
+// (2) giữ trạng thái vừa đổi trên màn hình khi lần tải lại ở nền trả về dữ liệu cũ (tối đa 2 phút hoặc tới khi máy chủ khớp)
+var ADM_RECENT = {};
+function admSave(action, body) {
+  return adm(action, body).catch(function (e) {
+    if (e && /admin_token_invalid|not_found|bad_type/.test(String(e.code || e.message || ""))) throw e;
+    return new Promise(function (r) { setTimeout(r, 3000); }).then(function () { return adm(action, body); });
+  });
+}
+function admMark(type, ids, st, note) { var t = Date.now(); ids.forEach(function (id) { ADM_RECENT[type + ":" + id] = { st: st, note: note, t: t }; }); }
+function admUnmark(type, ids) { ids.forEach(function (id) { delete ADM_RECENT[type + ":" + id]; }); }
+function admKeepRecent(type, items) {
+  (items || []).forEach(function (x) {
+    var k = type + ":" + x.ID, o = ADM_RECENT[k]; if (!o) return;
+    if (x.TrangThai === o.st || Date.now() - o.t > 120000) { delete ADM_RECENT[k]; return; }
+    x.TrangThai = o.st; if (o.note != null) x.GhiChuAdmin = o.note;
+  });
+  return items;
+}
+function admSaveFail(msg) {
+  toast(msg + " Vui lòng bấm lại (nếu vẫn lỗi: tải lại trang và đăng nhập lại trang quản trị).", 7000);
+  if (S.view === "admin" && !el("modal-root").innerHTML) render();
+}
 ACT.admTab = function (t) { S.adm.tab = t.getAttribute("data-t"); render(); };
 ACT.admReload = function () { admLoad(); };
 VIEWS.admin = {
@@ -5183,7 +5206,7 @@ function admSugSeen(onlyIds) {
   if (!todo.length) return;
   todo.forEach(function (x) { x.TrangThai = "da_xem"; });
   if (S.adm.ov && S.adm.ov.pending) S.adm.ov.pending.dexuat = list.filter(function (y) { return y.TrangThai === "moi"; }).length;
-  adm("adminSetStatus", { type: "dexuat", ids: todo.map(function (x) { return x.ID; }), status: "da_xem" })
+  adm("adminSetStatus", { type: "dexuat", ids: todo.map(function (x) { return x.ID; }), status: "da_xem", onlyNew: true })
     .catch(function () { todo.forEach(function (x) { x.TrangThai = "moi"; }); if (S.view === "admin" && !el("modal-root").innerHTML) render(); });
   if (S.view === "admin" && !el("modal-root").innerHTML) render();
 }
@@ -5193,7 +5216,7 @@ function admAutoSeen(type) {
   if (!todo.length) return;
   todo.forEach(function (x) { x.TrangThai = "da_xem"; x._autoSeen = true; });
   if (S.adm.ov && S.adm.ov.pending) S.adm.ov.pending[type] = list.filter(function (y) { return y.TrangThai === "moi"; }).length;
-  todo.reduce(function (pr, x) { return pr.then(function () { return adm("adminSetStatus", { type: type, id: x.ID, status: "da_xem" }).catch(function () { x.TrangThai = "moi"; }); }); }, Promise.resolve())
+  todo.reduce(function (pr, x) { return pr.then(function () { return adm("adminSetStatus", { type: type, id: x.ID, status: "da_xem", onlyNew: true }).catch(function () { if (x.TrangThai === "da_xem") x.TrangThai = "moi"; }); }); }, Promise.resolve())
     .then(function () { if (S.view === "admin" && !el("modal-root").innerHTML) render(); });
   if (!el("modal-root").innerHTML) render();
 }
@@ -5203,10 +5226,10 @@ function setStatusNow(type, id, status, note) {
   var old = { s: x.TrangThai, n: x.GhiChuAdmin };
   x.TrangThai = status; if (note != null) x.GhiChuAdmin = note; x.ThoiGianXuLy = dayKey() + " " + pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes()) + ":00";
   if (S.adm.ov && S.adm.ov.pending && type !== "dexuat") S.adm.ov.pending[type] = list.filter(function (y) { return y.TrangThai === "moi"; }).length;
-  render();
+  admMark(type, [id], status, note); render();
   var body = { type: type, id: id, status: status }; if (note != null) body.note = note;
-  adm("adminSetStatus", body).then(function () { toast(STATUS_LABEL[status] ? "Đã chuyển sang: " + STATUS_LABEL[status] : "Đã cập nhật"); admSync(); })
-    .catch(function () { x.TrangThai = old.s; x.GhiChuAdmin = old.n; render(); toast("Không cập nhật được, vui lòng thử lại"); });
+  admSave("adminSetStatus", body).then(function () { toast(STATUS_LABEL[status] ? "Đã lưu: " + STATUS_LABEL[status] : "Đã cập nhật"); admSync(); })
+    .catch(function () { admUnmark(type, [id]); x.TrangThai = old.s; x.GhiChuAdmin = old.n; admSaveFail("CHƯA LƯU ĐƯỢC trạng thái."); });
 }
 ACT.admSetSt = function (t) {
   var type = t.getAttribute("data-type"), id = t.getAttribute("data-id"), s2 = t.getAttribute("data-s");
@@ -5238,13 +5261,16 @@ ACT.admStatus = function (t) {
 ACT.admAcceptAlt = function (t) {
   var qid = t.getAttribute("data-q"), ans = t.getAttribute("data-a"), ids = (t.getAttribute("data-ids") || t.getAttribute("data-id") || "").split(",").filter(Boolean);
   var cur = QEDITS[qid] || {}; cur.alt_answers_add = (cur.alt_answers_add || []).concat([ans]); QEDITS[qid] = cur; lsSet("gnp:qedits", QEDITS); applyQEdits(QEDITS);
-  sugLocal(ids, "da_duyet", qid, ans); render(); toast("Đã chấp nhận đáp án cho toàn bộ học viên");
-  adm("adminAddAltAnswer", { qid: qid, answer: ans, suggestionIds: ids }).then(function () { admSync(); }).catch(admFail("Không lưu được, vui lòng thử lại"));
+  sugLocal(ids, "da_duyet", qid, ans); render(); toast("Đang lưu…");
+  admSave("adminAddAltAnswer", { qid: qid, answer: ans, suggestionIds: ids }).then(function () { toast("Đã chấp nhận đáp án cho toàn bộ học viên"); admSync(); }).catch(admFail("CHƯA LƯU ĐƯỢC đáp án, vui lòng bấm lại"));
 };
 // đổi trạng thái đề xuất trên màn hình (kèm các đề xuất cùng câu + cùng câu trả lời)
 function sugLocal(ids, st, qid, ans, note) {
   var set = {}; ids.forEach(function (i) { set[i] = 1; });
-  (S.adm.dexuat || []).forEach(function (x) { if (set[x.ID] || (qid && x.MaCau === qid && normText(x.DapAnHocVien) === normText(ans))) { x.TrangThai = st; if (note != null) x.GhiChuAdmin = note; } });
+  var prev = [];
+  (S.adm.dexuat || []).forEach(function (x) { if (set[x.ID] || (qid && x.MaCau === qid && normText(x.DapAnHocVien) === normText(ans))) { prev.push({ x: x, s: x.TrangThai, n: x.GhiChuAdmin }); x.TrangThai = st; if (note != null) x.GhiChuAdmin = note; } });
+  admMark("dexuat", prev.map(function (p) { return p.x.ID; }), st, note);
+  return function undo() { admUnmark("dexuat", prev.map(function (p) { return p.x.ID; })); prev.forEach(function (p) { p.x.TrangThai = p.s; p.x.GhiChuAdmin = p.n; }); };
 }
 ACT.admSugReject = function (t) {
   openModal('<h3>Từ chối đáp án đề xuất</h3><p class="small muted">Học viên đã đề xuất sẽ nhận thông báo "Sửa thành sai" kèm lý do; từ lần làm sau câu trả lời này được chấm theo đáp án chuẩn.</p><label class="field">Lý do (gửi học viên)<textarea id="sgNote" rows="3" placeholder="Ví dụ: Câu trả lời sai thì của động từ…"></textarea></label>' +
@@ -5253,13 +5279,16 @@ ACT.admSugReject = function (t) {
 ACT.admSugRejectOk = function (t) {
   var note = modalVal("sgNote").trim(); if (!note) return toast("Vui lòng nhập lý do để học viên hiểu");
   var ids = (t.getAttribute("data-ids") || "").split(",").filter(Boolean);
-  closeModal(); sugLocal(ids, "tu_choi", null, null, note); render(); toast("Đã từ chối và gửi thông báo cho học viên");
-  adm("adminSetStatus", { type: "dexuat", ids: ids, status: "tu_choi", note: note }).then(function () { admSync(); }).catch(admFail("Không cập nhật được, vui lòng thử lại"));
+  closeModal(); var undo = sugLocal(ids, "tu_choi", null, null, note); render(); toast("Đang lưu…");
+  admSave("adminSetStatus", { type: "dexuat", ids: ids, status: "tu_choi", note: note })
+    .then(function () { toast("Đã từ chối và gửi thông báo cho học viên"); admSync(); })
+    .catch(function () { undo(); admSaveFail("CHƯA LƯU ĐƯỢC việc từ chối (máy chủ đang bận)."); });
 };
 ACT.admSugStatus = function (t) {
   var ids = (t.getAttribute("data-ids") || "").split(",").filter(Boolean);
-  sugLocal(ids, t.getAttribute("data-s")); render(); toast("Đã cập nhật");
-  adm("adminSetStatus", { type: "dexuat", ids: ids, status: t.getAttribute("data-s") }).then(function () { admSync(); }).catch(admFail("Không cập nhật được, vui lòng thử lại"));
+  var undo = sugLocal(ids, t.getAttribute("data-s")); render();
+  admSave("adminSetStatus", { type: "dexuat", ids: ids, status: t.getAttribute("data-s") }).then(function () { toast("Đã cập nhật"); admSync(); })
+    .catch(function () { undo(); admSaveFail("CHƯA LƯU ĐƯỢC trạng thái."); });
 };
 
 // =====================================================================================
