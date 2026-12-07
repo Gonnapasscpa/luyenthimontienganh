@@ -708,7 +708,7 @@ tr.st-row.st-da_xu_ly, tr.st-row.st-da_sua, tr.st-row.st-tu_choi{background:var(
 /* Học từ mới: 3 cách học nổi bật, tách khỏi phần lọc */
 .fl-modes{margin-top:18px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#eef3fb,#fff5e8);border:1px solid #d6e2f5}
 .fl-modes-h{font-weight:800;color:#002060;margin-bottom:10px;font-size:15px}
-.fl-modes-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fl-modes-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .fl-mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px;border-radius:12px;border:2px solid #002060;background:#fff;color:#0b2a5b;font:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,32,96,.08);transition:transform .12s,box-shadow .12s}
 .fl-mode:hover:not([disabled]){transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,32,96,.16)}
 .fl-mode.on{background:#002060;color:#fff}
@@ -963,6 +963,74 @@ body.nocopy #modal-root{-webkit-user-select:none; user-select:none;}
   .pm-row{grid-template-columns:1fr; gap:0;} .pm-row > *{min-width:0;} .pm-acc{font-size:18px;} .pm-step{gap:10px;}
   .pm-foot{flex-direction:column; align-items:stretch; text-align:center;}
 }
+
+/* 07/12/2026: ôn theo lịch, luyện viết từ, việc nên làm tiếp */
+.srs-panel{margin:14px 0 4px;padding:14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2)}
+.srs-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.srs-t{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px}
+.srs-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.srs-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:6px 0 10px}
+.srs-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.srs-n{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.srs-bar{width:100%;max-width:56px;height:56px;background:var(--surface-3);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.srs-bar>div{width:100%;background:var(--accent);border-radius:6px 6px 0 0}
+.srs-col:last-child .srs-bar>div{background:var(--success)}
+.srs-l{font-size:11.5px;color:var(--muted);text-align:center;white-space:nowrap}
+.spell .sp-mean{font-size:24px;font-weight:800;margin:4px 0 6px;line-height:1.3}
+.spell .sp-mask{font-family:ui-monospace,Consolas,monospace;font-size:22px;letter-spacing:3px;margin:14px 0 8px;color:var(--accent);word-break:break-word}
+.spell input#spInput{font-size:18px;padding:12px;width:100%}
+.next-card{padding:14px}
+.next-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.next-item{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.next-item:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,32,96,.12)}
+.next-item .ic{width:38px;height:38px;flex:none;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff}
+.next-item.tone-green .ic{background:#1f9d55}.next-item.tone-teal .ic{background:#0e8a8a}.next-item.tone-rose .ic{background:#d6455d}.next-item.tone-blue .ic{background:#2b59c3}
+.next-item .t{display:block;font-weight:700;font-size:14.5px}
+.next-item .d{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.next-item .go{margin-left:auto;color:var(--muted)}
+.next-acc .chips{gap:6px}
+.acc-chip{font-size:12.5px}
+.acc-chip.good b{color:var(--success)}.acc-chip.mid b{color:#c77700}.acc-chip.low b{color:var(--danger)}
+@media (max-width:640px){.next-grid{grid-template-columns:1fr}.srs-boxes{gap:4px}.srs-l{font-size:10.5px}}
+
+/* 07/12/2026: bộ công cụ ôn Tiếng Anh (Mẹo, Cấu trúc viết lại câu, Họ từ, Ngữ pháp) */
+.en-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.en-search{flex:1;min-width:220px;max-width:460px;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);font:inherit;background:var(--surface);color:var(--ink)}
+.en-only{display:flex;align-items:center;gap:6px;cursor:pointer}
+.en-tips,.en-sts,.en-grams{display:flex;flex-direction:column;gap:10px}
+.en-tip,.en-st{border:1px solid var(--line-2);border-radius:12px;background:var(--surface)}
+.en-tip>summary,.en-st>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+.en-tip>summary::-webkit-details-marker,.en-st>summary::-webkit-details-marker{display:none}
+.en-tip[open]>summary,.en-st[open]>summary{border-bottom:1px solid var(--line)}
+.en-tip-n,.en-st-rank{width:30px;height:30px;flex:none;border-radius:8px;background:#002060;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.en-tip-t,.en-st-t{flex:1;min-width:0}.en-tip-t small,.en-st-t small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.en-tip-b,.en-st-b{padding:12px 14px}
+.en-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.en-cols h4{margin:0 0 6px}
+.en-formula{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;background:var(--surface-2);border-left:3px solid #f58220;padding:8px 10px;border-radius:6px;line-height:1.6}
+.en-exs{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.en-ex{font-size:13.5px;padding:8px 10px;border:1px dashed var(--line-2);border-radius:8px}.en-ex-a{color:var(--success);font-weight:600;margin-top:3px}
+.en-st.en-hl{box-shadow:0 0 0 3px #f58220}
+.en-chip{margin-top:8px;font-size:12.5px}
+.en-wfs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.en-wf{border:1px solid var(--line-2);border-radius:10px;padding:10px;background:var(--surface)}
+.en-wf-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.en-root{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--muted)}.en-ans{color:#002060;font-size:15px}
+.en-famrow{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+.en-famwrap{max-height:560px;overflow:auto}
+.en-fam td{font-size:13px}.en-fam tr.en-de td{background:#fff4e6}
+.en-fam thead th{position:sticky;top:0;z-index:1}
+.en-prog{border:1px solid var(--line-2);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--surface-2)}
+.en-gram{display:flex;gap:12px;border:1px solid var(--line-2);border-radius:12px;padding:12px;background:var(--surface)}
+.en-gram.done{background:var(--success-soft);border-color:#9fd7b8}
+.en-check{width:28px;height:28px;flex:none;border-radius:8px;border:2px solid var(--line-2);background:var(--surface);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.en-gram.done .en-check{background:var(--success);border-color:var(--success)}
+.en-gram-b{flex:1;min-width:0}.en-gram-ex{margin:4px 0 6px;color:var(--muted)}
+@media (max-width:640px){.en-cols,.en-wfs{grid-template-columns:1fr}.en-tip>summary,.en-st>summary{flex-wrap:wrap}.en-search{min-width:0;width:100%}}
+
+.en-formula>div{padding:2px 0}.en-formula>div+div{border-top:1px dashed var(--line-2)}
+@media (max-width:640px){.gd-tabs{gap:6px}.gd-tabs .chip{padding:6px 10px;font-size:12.5px}}
+@media (max-width:640px){.en-tip-t,.en-st-t{flex:1 1 calc(100% - 46px)}.en-tip>summary>.pill,.en-st>summary>.pill{margin-left:42px}}
+@media (max-width:640px){.en-search{flex-basis:100%}}
 
 </style>
 </head>
@@ -1249,7 +1317,7 @@ document.addEventListener("visibilitychange", function () { if (document.visibil
 window.addEventListener("focus", function () { sessionCheck(false); });
 
 // ---- thời gian học (đếm khi đang ở màn hình học và có thao tác trong 2 phút gần nhất)
-var STUDY_VIEWS = { exam: 1, practice: 1, flash: 1, flashquiz: 1, notebook: 1, results: 1 };
+var STUDY_VIEWS = { exam: 1, practice: 1, flash: 1, flashquiz: 1, spell: 1, notebook: 1, results: 1 };
 var lastActivity = Date.now();
 ["click", "keydown", "input", "scroll", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { lastActivity = Date.now(); }, { passive: true, capture: true }); });
 setInterval(function () {
@@ -2535,7 +2603,7 @@ var MENU_GROUPS = [["thi", "Làm đề thi"], ["luyen", "Luyện tập"], ["hoc"
 var TRIAL_OPEN = { startSingleMix: 1, startQuick: 1, goGuide: 1, goTips: 1, goExamList: 1 };
 // chức năng trên trang chủ -> màn hình cần mở khi admin cho tài khoản dùng thử dùng (Trang quản trị > Dùng thử)
 var TRIAL_FEATURE_VIEWS = { goExamList: ["examList", "exam", "results"], startRandomMix: ["exam", "results"], startQuick: ["exam", "results"], goSections: ["sections", "practice"],
-  startSingleMix: ["practice"], goReview: ["review", "practice"], goFlash: ["flash", "flashquiz"], goNotebook: ["notebook", "practice", "flashquiz"], goStats: ["stats", "results"], goGuide: ["guide", "tips"], goTips: ["tips", "guide"] };
+  startSingleMix: ["practice"], goReview: ["review", "practice"], goFlash: ["flash", "flashquiz", "spell"], goNotebook: ["notebook", "practice", "flashquiz"], goStats: ["stats", "results"], goGuide: ["guide", "tips"], goTips: ["tips", "guide"] };
 var TRIAL_BASE_VIEWS = { login: 1, loading: 1, home: 1, notices: 1 };
 function applyTrialFeatures(list) {
   if (!Array.isArray(list)) return;
@@ -2587,6 +2655,7 @@ VIEWS.home = {
       '<div class="hero-stat"><div class="n">' + hs.acc + '</div><div class="l">tỷ lệ trả lời đúng</div></div></div></section>' +
       '<div class="home-book">' + gdBook("cpa") + "</div>" +
       draftHtml + (trial ? '<div class="card tight trial-banner"><div><b>Bạn đang dùng tài khoản dùng thử.</b> Được mở: ' + esc(trialOpenText()) + '. Đặt mua sách CPA Tiếng Anh của Gonnapass (ghi đúng số điện thoại <b>' + esc(S.profile.phone) + '</b>) để được kích hoạt toàn bộ tính năng.</div><div class="row" style="gap:8px;flex-wrap:wrap;">' + promoBtn("sm") + orderBtn("sm") + '<button class="btn sm secondary" data-act="trialContact">Đã mua sách?</button></div></div>' : goalHtml) +
+      nextHtml() +
       MENU_GROUPS.map(function (g) {
         return '<div class="sec-title"><h3>' + g[1] + '</h3></div><div class="menu-grid">' + MENU.filter(function (m) { return m.g === g[0]; }).map(menuTile).join("") + "</div>";
       }).join("") + newsHtml();
@@ -3268,7 +3337,7 @@ function reviewQuestionHtml(h, it, nm, isCloze) {
       fb += '<div class="small" style="margin-top:8px;">Nếu chắc chắn đáp án của bạn cũng là một đáp án đúng, bạn có thể đổi câu trả lời của bạn thành đáp án đúng: <button class="btn sm ghost" data-act="overrideRes" data-h="' + esc(h.id) + '" data-id="' + esc(it.id) + '">Đổi thành Đúng</button></div>';
     }
   }
-  var ex = it.explanation ? '<div class="explain">' + esc(it.explanation) + "</div>" : "";
+  var ex = (it.explanation ? '<div class="explain">' + esc(it.explanation) + "</div>" : "") + enStructChip(it);
   return '<div class="examq" id="q-' + esc(it.id) + '">' + q + fb + ex + sourceNote(it) + itemActions(it) + "</div>";
 }
 // học viên tự xác nhận đáp án của mình đúng -> tính điểm tối đa, lưu làm đáp án đúng riêng, gửi admin duyệt cho mọi người
@@ -3475,7 +3544,7 @@ function clozeGroupBody(p, id) {
       var it = ITEMS[x], g = p.graded[x], a = p.answers[x] || "";
       return '<div class="gap-fb"><div><b>(' + it.gap_number + ")</b> " + (g.score >= 1 ? '<span class="pill success">Đúng</span>' : '<span class="pill danger">' + (a ? "Sai" : "Bỏ trống") + "</span>") +
         (a && g.score < 1 ? " Bạn điền: <b>" + esc(a) + "</b> ·" : "") + " Đáp án: <b>" + esc(it.answer) + "</b></div>" +
-        (it.explanation ? '<div class="explain">' + esc(it.explanation) + "</div>" : "") + itemActions(it) + "</div>";
+        (it.explanation ? '<div class="explain">' + esc(it.explanation) + "</div>" : "") + enStructChip(it) + itemActions(it) + "</div>";
     }).join("");
   }
   return h;
@@ -3541,6 +3610,7 @@ function practiceFeedback(it, g, a, noActions) {
   }
   if (!noActions && !isTrial() && g.status !== "ok" && a.trim() && it.type !== "mcq") h += '<div class="small" style="margin-top:8px;">Nếu chắc chắn đáp án của bạn cũng là một đáp án đúng, bạn có thể đổi câu trả lời của bạn thành đáp án đúng: <button class="btn sm ghost" data-act="overridePrac" data-id="' + esc(it.id) + '">Đổi thành Đúng</button></div>';
   if (it.explanation) h += '<div class="explain">' + esc(it.explanation) + "</div>";
+  h += enStructChip(it);
   return h + sourceNote(it) + itemActions(it);
 }
 ACT.pracCheck = function () {
@@ -3937,8 +4007,8 @@ function gdYearsTab() {
 VIEWS.guide = {
   render: function () {
     var tab = S.guideTab || "cautruc";
-    var tabs = [["cautruc", "Cấu trúc & thang điểm"], ["dangbai", "Dạng bài các năm"], ["kinhnghiem", "Kinh nghiệm ôn thi"]];
-    var body = tab === "dangbai" ? gdYearsTab() : tab === "kinhnghiem" ? tipsEnglish() : gdStructure();
+    var tabs = EN_TABS;   // 07/12/2026: thêm Mẹo theo dạng bài, Cấu trúc viết lại câu, Họ từ, Ngữ pháp theo đề cương (08g_en_toolkit.js)
+    var body = enTabBody(tab);
     return '<div class="card"><button class="backlink" data-act="goHome">' + icon("back", "sm") + " Về trang chủ</button>" +
       '<div class="eyebrow-sm">Bí kíp ôn thi CPA</div><h2 style="margin:4px 0 4px;">Tổng hợp dạng bài và kinh nghiệm ôn thi môn Tiếng Anh</h2><p class="muted">Cấu trúc đề thi CPA môn Tiếng Anh, các dạng bài qua từng năm và kinh nghiệm tự ôn thi từ đội ngũ Gonnapass. Xem thêm <a href="#" data-act="goTips">Kinh nghiệm ôn thi CPA các môn khác</a>.</p>' +
       '<div class="chips gd-tabs" role="tablist" style="margin:14px 0 16px;">' + tabs.map(function (x) {
@@ -4292,8 +4362,8 @@ function sjTips(d) {
 ACT.goGuide = function () { logEvent("mo_chuc_nang", "kinh_nghiem"); S.guideTab = S.guideTab || "cautruc"; S.tipsSubj = "tienganh"; go("tips"); };
 function sjEnglishView() {
   var tab = S.guideTab || "cautruc";
-  var tabs = [["cautruc", "Cấu trúc & thang điểm"], ["dangbai", "Dạng bài các năm"], ["kinhnghiem", "Kinh nghiệm ôn thi"]];
-  var body = tab === "dangbai" ? gdYearsTab() : tab === "kinhnghiem" ? tipsEnglish() : gdStructure();
+  var tabs = EN_TABS;   // 07/12/2026: 7 thẻ, xem 08g_en_toolkit.js
+  var body = enTabBody(tab);
   // trang Kinh nghiệm đã có 1 khung sách cuối trang: bỏ khung sách trong phần Tiếng Anh (không sửa hàm của 08a)
   body = body.replace(/<div class="gd-book">[\s\S]*?<\/a><\/div>/g, "");
   return '<div class="sj-head"><h3>Tiếng Anh</h3><span class="pill">Môn điều kiện - Chứng chỉ Kế toán viên, Kiểm toán viên</span></div>' +
@@ -4374,13 +4444,303 @@ function promoAuto() {
 }
 
 // =====================================================================================
+// 07/12/2026: Bộ công cụ ôn thi môn Tiếng Anh trong "Kinh nghiệm ôn thi CPA" > Tiếng Anh
+//  - Mẹo theo dạng bài (kèm tỷ lệ đúng của chính học viên + nút luyện)
+//  - Cấu trúc viết lại câu: TỰ PHÂN LOẠI các câu "Viết lại câu" trong ngân hàng đề (đề mới thêm vào tự cập nhật số lần ra đề, ví dụ)
+//  - Họ từ: câu Từ loại đã ra trong đề CPA (tự tổng hợp) + bảng họ từ của Gonnapass (08h_en_wordfam.js)
+//  - Ngữ pháp theo đề cương: Phần II "Các vấn đề ngữ pháp cơ bản" - Chuyên đề 7 Ngoại ngữ (Tiếng Anh), có đánh dấu "Đã ôn"
+// =====================================================================================
+var EN_TABS = [["cautruc", "Cấu trúc & thang điểm"], ["dangbai", "Dạng bài các năm"], ["meo", "Mẹo theo dạng bài"], ["vietlai", "Cấu trúc viết lại câu"], ["hotu", "Họ từ"], ["nguphap", "Ngữ pháp theo đề cương"], ["kinhnghiem", "Kinh nghiệm ôn thi"]];
+function enTabsHtml(tab) {
+  return '<div class="chips gd-tabs en-tabs" role="tablist" style="margin:14px 0 16px;">' + EN_TABS.map(function (x) {
+    return '<button class="chip' + (tab === x[0] ? " on" : "") + '" role="tab" aria-selected="' + (tab === x[0]) + '" data-act="guideTab" data-t="' + x[0] + '">' + x[1] + "</button>";
+  }).join("") + "</div>";
+}
+function enTabBody(tab) {
+  if (tab === "dangbai") return gdYearsTab();
+  if (tab === "kinhnghiem") return tipsEnglish();
+  if (tab === "meo") return enTipsTab();
+  if (tab === "vietlai") return enStructTab();
+  if (tab === "hotu") return enFamTab();
+  if (tab === "nguphap") return enGramTab();
+  return gdStructure();
+}
+function enSearch(ph, scope) { return '<input type="search" class="en-search" data-scope="' + scope + '" placeholder="' + esc(ph) + '" autocomplete="off">'; }
+// lọc tại chỗ khi gõ (không vẽ lại trang để giữ con trỏ)
+document.addEventListener("input", function (e) {
+  var t = e.target; if (!t || !t.classList || !t.classList.contains("en-search")) return;
+  var q = normText(t.value || ""), box = document.getElementById(t.getAttribute("data-scope")); if (!box) return;
+  var n = 0;
+  [].forEach.call(box.querySelectorAll("[data-s]"), function (x) { var ok = !q || normText(x.getAttribute("data-s")).indexOf(q) >= 0; x.style.display = ok ? "" : "none"; if (ok) n++; });
+  var c = document.getElementById(t.getAttribute("data-scope") + "-n"); if (c) c.textContent = n;
+});
+function enPracticeItems(items, title) {
+  if (isTrial()) { showLocked(); return; }
+  startPractice(shuffle(items).slice(0, 20), title, "sections");
+}
+function enMyAcc(ids) {
+  var a = 0, c = 0; ids.forEach(function (id) { var s = S.ud.stats[id]; if (s) { a += s[0]; c += s[1]; } });
+  return a ? { p: pct(c, a), c: c, a: a } : null;
+}
+function enAccPill(acc) {
+  if (!acc) return '<span class="pill">Bạn chưa làm</span>';
+  return '<span class="pill ' + (acc.p >= 75 ? "success" : acc.p >= 50 ? "warn" : "danger") + '">Bạn đúng ' + acc.p + "% (" + acc.c + "/" + acc.a + " lượt)</span>";
+}
+
+// ---- 1. Mẹo theo dạng bài -------------------------------------------------------------------
+var EN_TIPS = [
+  { cats: ["vocab"], t: "Từ vựng - chọn từ/cụm từ hoàn thành câu", pts: 30, n: 15, min: 20,
+    how: ["Đọc cả câu trước, xác định chỗ trống cần <b>từ loại gì</b> (danh từ, động từ, tính từ, giới từ…) và <b>thì/dạng</b> của động từ.", "Loại trừ các từ sai từ loại trong danh sách cho sẵn, rồi chọn theo nghĩa và cụm từ cố định (in charge of, be responsible for…).", "Mỗi từ trong danh sách thường chỉ dùng một lần: làm câu chắc trước, gạch bỏ từ đã dùng."],
+    trap: ["Quên chia động từ (số ít/số nhiều, thì) khi điền từ cho sẵn.", "Chọn theo nghĩa tiếng Việt mà không để ý giới từ đi kèm."], go: "goFlash", goT: "Học từ vựng chuyên ngành" },
+  { cats: ["reading-open"], t: "Đọc hiểu - trả lời câu hỏi", pts: 7.5, n: 5, min: 10,
+    how: ["Đọc câu hỏi trước, gạch chân từ khoá (ai, cái gì, bao nhiêu, vì sao).", "Tìm đoạn chứa từ khoá trong bài, đọc kỹ 1 - 2 câu xung quanh.", "Trả lời bằng câu đầy đủ, dùng lại cấu trúc của câu hỏi và lấy đúng thông tin trong bài (có thể chép cụm từ của bài)."],
+    trap: ["Trả lời quá ngắn hoặc thêm ý kiến cá nhân không có trong bài.", "Sai thì động từ khi chuyển từ câu hỏi sang câu trả lời."] },
+  { cats: ["reading-mcq"], t: "Đọc hiểu - trắc nghiệm / Đúng - Sai", pts: 7.5, n: 5, min: 10,
+    how: ["Câu hỏi thường theo thứ tự xuất hiện trong bài: làm lần lượt.", "Với câu hỏi ý chính (main idea), đọc câu đầu mỗi đoạn và câu kết.", "Với Đúng/Sai/Không có thông tin: chỉ chọn Đúng/Sai khi bài nói rõ; bài không nhắc tới thì chọn Không có thông tin (Doesn't say)."],
+    trap: ["Chọn đáp án đúng về kiến thức thực tế nhưng bài không nói.", "Bị đánh lừa bởi đáp án lặp lại nguyên văn từ trong bài nhưng sai nghĩa."] },
+  { cats: ["cloze"], t: "Điền 1 từ vào đoạn văn", pts: 10, n: 10, min: 15,
+    how: ["Đọc lướt cả đoạn để nắm chủ đề trước khi điền.", "Phần lớn chỗ trống là <b>từ chức năng</b>: giới từ, mạo từ, đại từ quan hệ, liên từ, trợ động từ (in, of, the, which, although, have…).", "Đọc lại cả câu sau khi điền để kiểm tra ngữ pháp và nghĩa."],
+    trap: ["Điền nhiều hơn 1 từ.", "Bỏ qua dấu hiệu ngữ pháp ngay sau chỗ trống (danh từ số nhiều, V-ing…)."] },
+  { cats: ["wordform"], t: "Từ loại - dùng dạng đúng của từ", pts: 5, n: 5, min: 8,
+    how: ["Xác định vị trí: sau a/the/tính từ/giới từ là <b>danh từ</b>; trước danh từ hoặc sau be/seem/become là <b>tính từ</b>; bổ nghĩa cho động từ/tính từ là <b>trạng từ</b>.", "Xét nghĩa câu: có cần nghĩa phủ định (un-, in-, im-, dis-, mis-) hay không.", "Danh từ: xem cần số ít hay số nhiều; động từ: chia đúng thì."],
+    trap: ["Quên tiền tố phủ định (unsatisfied, impatience, unexpected là các đáp án thật trong đề).", "Nhầm tính từ đuôi -ed (cảm xúc của người) và -ing (tính chất của vật/việc)."], tab: "hotu", tabT: "Mở bảng họ từ" },
+  { cats: ["sentence-build"], t: "Viết câu từ các từ gợi ý", pts: 15, n: 10, min: 17,
+    how: ["Giữ nguyên <b>thứ tự</b> các từ gợi ý, chỉ thêm từ còn thiếu (mạo từ, giới từ, trợ động từ, đại từ quan hệ).", "Chia động từ theo dấu hiệu thời gian (yesterday, since, next week…) và chủ ngữ.", "Dấu \"/\" là chỗ cần thêm từ hoặc đổi dạng từ; đọc lại cả câu xem đã tự nhiên chưa."],
+    trap: ["Bỏ sót mạo từ a/an/the hoặc giới từ.", "Đổi thứ tự hoặc bỏ bớt từ gợi ý."] },
+  { cats: ["transform"], t: "Viết lại câu giữ nguyên nghĩa", pts: 10, n: 5, min: 12,
+    how: ["Nhìn từ mở đầu cho sẵn để đoán cấu trúc cần dùng (Unless → câu điều kiện, The last time → quá khứ đơn, Tom denied → deny V-ing…).", "Giữ nguyên nghĩa và thì của câu gốc; không thay đổi từ mở đầu đã cho.", "Ôn kỹ các cấu trúc hay ra ở thẻ <b>Cấu trúc viết lại câu</b>: phần lớn câu trong đề lặp lại các cấu trúc này."],
+    trap: ["Đổi nghĩa phủ định/khẳng định khi chuyển Unless ↔ If.", "Quên lùi thì, đổi đại từ và trạng từ thời gian trong câu tường thuật."], tab: "vietlai", tabT: "Mở bảng cấu trúc" },
+  { cats: ["translate-en-vi", "translate-vi-en"], t: "Dịch Anh - Việt, Việt - Anh", pts: 15, n: 10, min: 20,
+    how: ["Dịch theo ý, không dịch từng chữ; xác định chủ ngữ - động từ chính trước.", "Câu Việt - Anh: chọn thì phù hợp, dùng cấu trúc đơn giản mà chắc chắn đúng ngữ pháp.", "Thuật ngữ kinh tế - tài chính - kế toán dùng đúng tên chuyên ngành (Bộ Tài chính = Ministry of Finance, báo cáo tài chính = financial statements…)."],
+    trap: ["Bỏ sót ý (số liệu, thời gian, địa điểm) trong câu gốc.", "Câu tiếng Việt dịch ra lủng củng, sai chính tả."], go: "goFlash", goT: "Ôn thuật ngữ chuyên ngành" }
+];
+function enTipsTab() {
+  var total = EN_TIPS.reduce(function (a, x) { return a + x.min; }, 0);
+  var cards = EN_TIPS.map(function (x, i) {
+    var ids = ALL.filter(function (it) { return x.cats.indexOf(it._cat) >= 0 && practiceable(it); }).map(function (it) { return it.id; });
+    var acc = enMyAcc(ids);
+    return '<details class="en-tip"' + (i === 0 ? " open" : "") + '><summary><span class="en-tip-n">' + (i + 1) + '</span><span class="en-tip-t"><b>' + esc(x.t) + '</b><small>' + x.n + " câu · " + String(x.pts).replace(".", ",") + " điểm · nên dành khoảng " + x.min + ' phút</small></span>' + enAccPill(acc) + "</summary>" +
+      '<div class="en-tip-b"><div class="en-cols"><div><h4>Cách làm</h4><ol class="gd-ul">' + x.how.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol></div>" +
+      '<div><h4>Lỗi hay gặp</h4><ul class="gd-ul">' + x.trap.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul></div></div>" +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px;">' + gdPracticeBtn(x.cats) +
+      (x.tab ? '<button class="btn sm secondary" data-act="guideTab" data-t="' + x.tab + '">' + x.tabT + "</button>" : "") +
+      (x.go ? '<button class="btn sm secondary" data-act="' + x.go + '">' + x.goT + "</button>" : "") + "</div></div></details>";
+  }).join("");
+  return '<div class="notice small" style="margin-bottom:12px;">Gợi ý chia thời gian 120 phút: tổng các phần khoảng <b>' + total + " phút</b>, còn <b>" + (120 - total) + " phút</b> để soát lại bài. Tỷ lệ đúng của bạn được tính từ các lượt luyện tập và thi thử trên website.</div>" +
+    '<div class="en-tips">' + cards + "</div>";
+}
+
+// ---- 2. Cấu trúc viết lại câu (tự phân loại từ ngân hàng đề) -------------------------------
+var EN_STRUCTS = [
+  { k: "daongu", t: "Đảo ngữ", f: "No sooner had S + V3 than S + V2 · Under no circumstances + trợ động từ + S + V · Rarely/Never + trợ động từ + S + V · It was not until … that …", tip: "Sau trạng từ phủ định đứng đầu câu phải đảo trợ động từ lên trước chủ ngữ.", re: /^(no sooner|hardly|scarcely|under no|rarely|seldom|never|not until|it was not until|only (when|after)|not only)/i, on: "a" },
+  { k: "bdkq", t: "Bị động khách quan (It is said that…)", f: "People say/think/expect that S + V → S + is said/thought/expected + to V (to have V3 nếu việc đã xảy ra)", tip: "Việc trong mệnh đề that xảy ra trước động từ say/think thì dùng to have + V3.", re: /\b(is|are|was|were)\s+(said|thought|believed|expected|reported|known|considered|supposed)\s+to\b/i, on: "a" },
+  { k: "wish", t: "Câu ước với wish", f: "Ước hiện tại: S + wish + S + V2/could V · Ước quá khứ (regret, It's a pity… didn't): S + wish + S + had V3", tip: "regret not V-ing / It's a pity + quá khứ đơn → wish + had V3; It's a pity + can't → wish + could.", re: /\bwish(es|ed)?\s+\w+\s+(had|could|were|would|did|knew)\b/i, on: "a" },
+  { k: "dk1", t: "Câu điều kiện loại 1 và Unless", f: "If + hiện tại đơn, S + will V · Unless = If … not · S1 or S2 → If S1 không xảy ra, S2", tip: "Đổi Unless ↔ If thì phải đổi khẳng định ↔ phủ định ở mệnh đề điều kiện, mệnh đề chính giữ nguyên.", test: function (p, a) { return /\bunless\b/i.test(p + " " + a) || (/^if\b/i.test(a) && !/\b(had|were|would have|wouldn't have|could have)\b/i.test(a)); } },
+  { k: "dk23", t: "Câu điều kiện loại 2, 3", f: "Loại 2 (trái hiện tại): If + V2/were, S + would V · Loại 3 (trái quá khứ): If + had V3, S + would have V3 · If it hadn't been for + N", tip: "Câu gốc ở quá khứ (didn't, so, because…) → loại 3, đảo khẳng định/phủ định ở cả hai vế. Lời khuyên → If I were you, I would…", re: /\bif\b[^.]*\b(had|were)\b|\bwould have\b|if it hadn't been for/i, on: "a" },
+  { k: "ttdb", t: "Động từ tường thuật đặc biệt", f: "deny + V-ing · apologise for + V-ing · criticise sb for + V-ing · suggest + V-ing / that S (should) V · offer + to V · advise/remind/warn sb + (not) to V", tip: "Nhìn động từ cho sẵn ở từ mở đầu để chọn đúng dạng to V hay V-ing theo sau.", test: function (p, a, l) { var s = l + " " + a.split(" ").slice(0, 4).join(" "); return !/\b(is|are|was|were|be|been)\s+(advised|allowed|warned|reminded)\b/i.test(s) && /\b(denied|denies|deny|apologi[sz]ed|criticized|criticised|accused|suggest|suggests|suggested|offers? to|offered to|advised|reminded|warned|insisted|admitted|refused|promised|thanked)\b/i.test(s); } },
+  { k: "tt", t: "Câu tường thuật (told, asked)", f: "Mệnh lệnh: tell/ask sb (not) to V · Câu hỏi Yes/No: ask (sb) if/whether + S + V (lùi thì) · Trần thuật: say/tell sb that + S + V (lùi thì)", tip: "Lùi thì (will → would, am → was), đổi đại từ (I → he/she) và trạng từ (tomorrow → the next day, this → that).", re: /\b(told|asked|said|wanted to know|wondered)\b/i, on: "l" },
+  { k: "httd", t: "Hiện tại hoàn thành ↔ Quá khứ đơn", f: "S haven't V3 for/since … ↔ The last time S + V2 was … ago/when … · S started V-ing … ago ↔ S have been V-ing for … · How long is it since … ↔ When did …", tip: "for + khoảng thời gian, since + mốc thời gian; câu với The last time dùng quá khứ đơn.", re: /the last time|\bsince\b|\bhow long\b|\bfor (ages|\w+ (years?|months?|weeks?|hours?|days?))\b|\bstarted\b|have been \w+ing|has been \w+ing|had been \w+ing/i, on: "pa" },
+  { k: "sosuch", t: "So … that / Such … that", f: "S + be + so + adj + that … ↔ It/S + be + such + (a/an) + adj + N + that …", tip: "such đi với danh từ (có a/an nếu danh từ đếm được số ít), so đi với tính từ/trạng từ.", re: /\bsuch\b|\bso\s+\w+\s+that\b/i, on: "a" },
+  { k: "tooenough", t: "Too … to / (not) … enough to", f: "S + be + too + adj + (for sb) + to V · S + be + adj + enough + (for sb) + to V · not + adj trái nghĩa + enough", tip: "Câu gốc dạng so … that … can't thường chuyển sang too … to; đổi sang enough thì dùng tính từ trái nghĩa và phủ định.", re: /\btoo\s+\w+\b|\benough\b/i, on: "a" },
+  { k: "ittakes", t: "It takes (sb) + thời gian + to V", f: "It's a + số-đơn vị + walk/drive … ↔ It takes (sb) + thời gian + to V · S spend + thời gian + V-ing", tip: "Danh từ ghép chỉ thời gian không có -s: a ten-minute walk, a six-hour drive.", re: /\bit (takes|took)\b/i, on: "a" },
+  { k: "mucdich", t: "Mục đích và đề phòng (in order to, in case, provided)", f: "in order (not) to V / so as (not) to V · in case + S + V (đề phòng) · provided (that)/as long as + S + V", tip: "lest + S + should V = in order not to V.", re: /\bin case\b|in order (not )?to|so as (not )?to|\bprovided\b|as long as/i, on: "a" },
+  { k: "phrasal", t: "Cụm động từ (phrasal verbs)", f: "call off = cancel · hold up = delay · bring up = raise · stay up = not go to bed · carry on = continue · get over = recover from · put off = postpone · give up = stop", tip: "Học cụm động từ theo cặp nghĩa tương đương: đề thường cho câu dùng từ thường và yêu cầu đổi sang cụm động từ.", re: /\b(called off|call off|held up|hold up|brought up|bring up|stayed up|stay up|carry on|get over|put off|give up|turn down|look after)\b/i, on: "a" },
+  { k: "ving", t: "Cấu trúc với V-ing", f: "There's no point in V-ing · look forward to V-ing · (Would/Do you) mind V-ing · succeed in V-ing · prevent sb from V-ing · have no intention of V-ing · without V-ing · on + N/V-ing", tip: "Sau giới từ (in, of, from, to trong look forward to) luôn dùng V-ing.", re: /no point in|look(ing)? forward to|\bmind\b|succeeded in|prevent\w*\b[^.]*\bfrom\b|intention of|\bworth\b|without \w+ing|on arrival|instead of|makes? me feel|\bhappen to\b/i, on: "a" },
+  { k: "modal", t: "Động từ khuyết thiếu (must have, needn't have…)", f: "Chắc chắn đã: must have V3 · Có lẽ đã: might/may have V3 · Đáng lẽ nên: should have V3 · Không cần nhưng đã làm: needn't have V3 · Không phải làm: didn't have to V", tip: "It wasn't necessary to V → didn't have to V; I'm sure that … V2 → must have V3.", re: /\b(must|might|may|could|should|needn't|need not)\s+have\b|didn't have to|\bnecessary\b|\bcertain to\b|had better|'d better|you had\b|\bable to\b/i, on: "a" },
+  { k: "bd", t: "Câu bị động", f: "S + be + V3 (+ by O) - giữ nguyên thì của câu chủ động: hiện tại hoàn thành → have/has been V3; tiếp diễn → be being V3; modal → modal + be V3", tip: "Xác định thì của câu gốc trước, chỉ đổi phần be cho đúng thì.", re: /\b(am|is|are|was|were|be|been|being)\s+(never\s+|not\s+|always\s+)?(\w+ed|\w+en|built|brought|held|taken|made|done|seen|told|given|caused|dug|cut|put|sold|paid|known|written|advised|allowed|postponed|under construction)\b/i, on: "pa" },
+  { k: "causative", t: "Thể sai khiến have/get, let", f: "have sb V (nhờ ai làm) ↔ have sth V3 (by sb) · get sb to V ↔ get sth V3 · allow sb to V ↔ let sb V", tip: "Muốn nói việc được làm cho mình (không tự làm) thì dùng have/get + vật + V3.", re: /\b(have|has|had|having|get|got)\s+(the|my|his|her|our|their|a|an)?\s*\w+\s+(\w+ed|repaired|done|cut|serviced)\b|\bhad the \w+ \w+\b|\blets?\s+\w+\s+\w+\s+\w+/i, on: "a" },
+  { k: "sosanh", t: "So sánh", f: "the + adj-est … ever ↔ never … such a/so + adj · No one … + adj-er than … · not as … as · The + adj-er S + V, the + adj-er S + V", tip: "Chuyển so sánh nhất ↔ so sánh hơn với no one/nothing/anyone else; càng … càng … dùng The + so sánh hơn ở cả hai vế.", re: /\bthan\b|\bas\s+\w+\s+as\b|\bthe (most|\w+est)\b|^the \w+er\b/i, on: "a" },
+  { k: "usedto", t: "Used to / No longer", f: "S often V2 (in the past) / gave up V-ing ↔ S used to V · S don't V … anymore ↔ S no longer V", tip: "used to + V nguyên thể (thói quen quá khứ), khác be used to + V-ing (quen với).", re: /\bused to\b|\bno longer\b|\banymore\b/i, on: "pa" },
+  { k: "despite", t: "Although ↔ Despite / In spite of", f: "Although/Though + S + V ↔ Despite/In spite of + N/V-ing/the fact that S + V", tip: "Despite/In spite of không đi trực tiếp với mệnh đề; nếu cùng chủ ngữ thì dùng V-ing.", re: /\b(despite|in spite of|although|though)\b/i, on: "a" }
+];
+function enStructOf(it) {
+  if (!it || it._cat !== "transform") return null;
+  var p = String(it.prompt || ""), l = String(it.lead || ""), a = String(it.answer || "");
+  for (var i = 0; i < EN_STRUCTS.length; i++) {
+    var s = EN_STRUCTS[i], ok;
+    if (s.test) ok = s.test(p, a, l);
+    else { var src = s.on === "l" ? l + " " + a.split(" ").slice(0, 4).join(" ") : s.on === "pa" ? p + " " + a : a; ok = s.re.test(src); }
+    if (ok) return s;
+  }
+  return null;
+}
+var EN_STRUCT_CACHE = null;
+function enStructData() {
+  if (EN_STRUCT_CACHE) return EN_STRUCT_CACHE;
+  var map = {}, other = { k: "khac", t: "Cấu trúc khác", f: "Các câu không thuộc nhóm nào ở trên: đọc kỹ lời giải từng câu.", tip: "" };
+  var seen = {};   // ngân hàng có câu trùng (cùng đề in 2 lần): đếm 1 lần
+  ALL.filter(function (it) { return it._cat === "transform" && it.answer; }).forEach(function (it) {
+    var key = normText(it.answer); if (seen[key]) return; seen[key] = 1;
+    var s = enStructOf(it) || other, m = map[s.k] || (map[s.k] = { s: s, all: [], cpa: [], years: {} });
+    m.all.push(it);
+    if (it._exam && it._exam.kind === "cpa") { m.cpa.push(it); m.years[it._exam.year] = 1; }
+  });
+  EN_STRUCT_CACHE = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return (a.s.k === "khac") - (b.s.k === "khac") || b.cpa.length - a.cpa.length || b.all.length - a.all.length; });
+  return EN_STRUCT_CACHE;
+}
+function enStructTab() {
+  var data = enStructData(), totCpa = data.reduce(function (a, x) { return a + x.cpa.length; }, 0);
+  var cards = data.map(function (x, i) {
+    var ys = Object.keys(x.years).sort().reverse(), last = ys[0];
+    var ex = x.cpa.slice().sort(function (a, b) { return String(b._exam.year).localeCompare(String(a._exam.year)); }).slice(0, 2);
+    var acc = enMyAcc(x.all.filter(practiceable).map(function (it) { return it.id; }));
+    var exHtml = ex.map(function (it) {
+      return '<div class="en-ex"><span class="pill">' + esc(it._exam.year) + "</span> " + esc(String(it.prompt).split("\n")[0]) + '<div class="en-ex-a">→ ' + esc(it.answer) + "</div></div>";
+    }).join("");
+    var sText = [x.s.t, x.s.f, x.s.tip].concat(ex.map(function (it) { return it.prompt + " " + it.answer; })).join(" ");
+    return '<details class="en-st" id="st-' + x.s.k + '" data-s="' + esc(sText) + '"' + (S.enHL === x.s.k ? " open" : "") + '><summary><span class="en-st-rank">' + (x.s.k === "khac" ? "·" : i + 1) + '</span><span class="en-st-t"><b>' + esc(x.s.t) + "</b><small>" +
+      (x.cpa.length ? "Ra đề " + x.cpa.length + " lần · " + ys.length + " năm · gần nhất " + last : "Chưa ra trong đề CPA") + "</small></span>" + enAccPill(acc) + "</summary>" +
+      '<div class="en-st-b"><div class="en-formula">' + x.s.f.split(" · ").map(function (l) { return "<div>" + esc(l) + "</div>"; }).join("") + "</div>" + (x.s.tip ? '<div class="small muted" style="margin:6px 0;">' + icon("info", "sm") + " " + esc(x.s.tip) + "</div>" : "") +
+      (exHtml ? '<div class="en-exs"><div class="small muted">Ví dụ trong đề thi CPA:</div>' + exHtml + "</div>" : "") +
+      '<div class="row" style="gap:8px;margin-top:8px;"><button class="btn sm" data-act="enStructPractice" data-k="' + x.s.k + '">' + (isTrial() ? icon("lock", "sm") + " " : "") + "Luyện " + Math.min(20, x.all.length) + " câu dạng này</button></div></div></details>";
+  }).join("");
+  return '<p class="muted" style="margin:0 0 10px;">Website tự phân loại <b>' + totCpa + ' câu "Viết lại câu"</b> trong đề thi CPA các năm theo cấu trúc ngữ pháp, xếp theo số lần ra đề. Đề mới được thêm vào ngân hàng sẽ tự cập nhật số liệu. Bấm vào từng cấu trúc để xem công thức, ví dụ trong đề và luyện riêng.</p>' +
+    '<div class="en-tools">' + enSearch("Tìm cấu trúc, ví dụ: wish, unless, too, bị động…", "enStList") + '<span class="small muted"><b id="enStList-n">' + data.length + "</b> cấu trúc</span></div>" +
+    '<div class="en-sts" id="enStList">' + cards + "</div>";
+}
+ACT.enStructPractice = function (t) {
+  var k = t.getAttribute("data-k"), x = enStructData().filter(function (d) { return d.s.k === k; })[0]; if (!x) return;
+  enPracticeItems(x.all.filter(practiceable), "Viết lại câu: " + x.s.t);
+};
+// chip "Cấu trúc: …" dưới lời giải câu Viết lại câu -> mở đúng cấu trúc trong bảng
+function enStructChip(it) {
+  var s = enStructOf(it); if (!s) return "";
+  return '<button class="chip en-chip" data-act="enGoStruct" data-k="' + s.k + '">' + icon("layers", "sm") + " Cấu trúc: " + esc(s.t) + " · xem công thức</button>";
+}
+ACT.enGoStruct = function (t) {
+  S.enHL = t.getAttribute("data-k"); S.tipsSubj = "tienganh"; S.guideTab = "vietlai";
+  if (el("modal-root").innerHTML) closeModal();
+  go("tips");
+  setTimeout(function () { var x = el("st-" + S.enHL); if (x) { x.open = true; x.classList.add("en-hl"); if (x.scrollIntoView) x.scrollIntoView({ behavior: "smooth", block: "center" }); } }, 60);
+};
+
+// ---- 3. Họ từ ------------------------------------------------------------------------------
+var EN_FAM_IDX = null;
+function enFamForms(t) {
+  var out = [];
+  String(t || "").toLowerCase().split(/[,;\/=]| or /).forEach(function (part) {
+    part = part.trim(); if (!part) return;
+    var re = /\((\w+)\)\s*(\w[\w-]*)/g, m, plain = part.replace(/\(\w+\)\s*/g, "").trim();
+    if (plain) out.push(plain);
+    while ((m = re.exec(part))) { out.push(m[2]); out.push(m[1] + m[2]); }
+  });
+  return out;
+}
+function enFamIndex() {
+  if (EN_FAM_IDX) return EN_FAM_IDX;
+  EN_FAM_IDX = {};
+  (typeof EN_WORDFAM !== "undefined" ? EN_WORDFAM : []).forEach(function (r, i) {
+    for (var k = 0; k < 4; k++) enFamForms(r[k]).forEach(function (f) { (EN_FAM_IDX[f] = EN_FAM_IDX[f] || []).push(i); });
+  });
+  return EN_FAM_IDX;
+}
+function enWfRoot(it) {
+  var p = String(it.prompt || ""), m = /\(([A-Z][A-Za-z\- ]+)\)/.exec(p) || /\b([A-Z]{3,})\s*\.?\s*$/.exec(p);
+  return m ? m[1].trim().toLowerCase() : "";
+}
+var EN_WF_CACHE = null;
+function enWfData() {
+  if (EN_WF_CACHE) return EN_WF_CACHE;
+  var idx = enFamIndex(), byFam = {};
+  var seen = {};
+  var items = ALL.filter(function (it) { if (it._cat !== "wordform" || !it.answer || !it._exam || it._exam.kind !== "cpa") return false; var k = normText(it.prompt); if (seen[k]) return false; seen[k] = 1; return true; }).map(function (it) {
+    var root = enWfRoot(it), ans = String(it.answer).split("/")[0].trim().toLowerCase().replace(/^(an?|the)\s+/, "");
+    var hit = (idx[ans] || idx[ans.replace(/s$/, "")] || idx[root] || [])[0];
+    if (hit != null) (byFam[hit] = byFam[hit] || []).push(it);
+    return { it: it, root: root, ans: ans, fam: hit };
+  }).sort(function (a, b) { return String(b.it._exam.year).localeCompare(String(a.it._exam.year)); });
+  EN_WF_CACHE = { items: items, byFam: byFam };
+  return EN_WF_CACHE;
+}
+var EN_AFFIX = [
+  ["Danh từ", "-tion/-sion, -ment, -ness, -ity, -ance/-ence, -er/-or/-ist (người), -ship, -hood", "eruption, enjoyment, punctuality, security, employee"],
+  ["Tính từ", "-able/-ible, -ful/-less, -ous, -ive, -al, -ic, -y, -ed/-ing (cảm xúc / tính chất)", "dependable, wasteful, nervous, residential, risky"],
+  ["Động từ", "-ize/-ise, -en, -ify, -ate; tiền tố en-, re-", "loosen, criticize, enable"],
+  ["Trạng từ", "tính từ + -ly (-ic → -ically, -le → -ly)", "entirely, financially, passionately"],
+  ["Nghĩa phủ định", "un-, in-/im-/il-/ir-, dis-, mis- (sai), -less (không có)", "unsatisfied, impatience, miscalculated, penniless"]
+];
+function enFamTab() {
+  var sub = S.enFamSub || "de", d = enWfData();
+  var subs = '<div class="chips" style="margin:0 0 12px;">' + [["de", "Từ loại đã ra trong đề CPA (" + d.items.length + " câu)"], ["bang", "Bảng họ từ Gonnapass (" + (typeof EN_WORDFAM !== "undefined" ? EN_WORDFAM.length : 0) + " nhóm)"], ["meo", "Mẹo nhận diện từ loại"]].map(function (x) {
+    return '<button class="chip' + (sub === x[0] ? " on" : "") + '" data-act="enFamSub" data-k="' + x[0] + '">' + x[1] + "</button>";
+  }).join("") + "</div>";
+  var body;
+  if (sub === "meo") {
+    body = '<div class="en-cols"><div><h4>Vị trí quyết định từ loại</h4><ul class="gd-ul"><li>Sau <b>a/an/the, tính từ sở hữu, giới từ</b> → danh từ (the <b>eruption</b> of…).</li><li>Trước <b>danh từ</b> hoặc sau <b>be, seem, become, feel</b> → tính từ (<b>educational</b> background; is <b>dependable</b>).</li><li>Bổ nghĩa cho <b>động từ, tính từ hoặc cả câu</b> → trạng từ (<b>entirely</b> different).</li><li>Sau <b>chủ ngữ</b>, cần động từ chính → chia đúng thì (we <b>miscalculated</b>).</li><li>Sau <b>stop, enjoy, avoid, giới từ</b> → V-ing (stop <b>criticizing</b>).</li></ul></div>' +
+      '<div><h4>Kiểm tra lại nghĩa</h4><ul class="gd-ul"><li>Câu mang nghĩa tiêu cực (complained, never, but) → cân nhắc tiền tố phủ định.</li><li>Danh từ đếm được sau many/several/a lot of → số nhiều (<b>proposals</b>, <b>injuries</b>).</li><li>-ed: cảm xúc của người (interested); -ing: tính chất gây ra cảm xúc (interesting).</li></ul></div></div>' +
+      '<div class="gd-scroll"><table class="gd-table en-affix"><thead><tr><th>Từ loại</th><th>Đuôi/tiền tố hay gặp</th><th>Ví dụ trong đề CPA</th></tr></thead><tbody>' + EN_AFFIX.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + esc(r[1]) + '</td><td class="small">' + esc(r[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+  } else if (sub === "bang") {
+    var onlyDe = !!S.enFamDe;
+    var rows = (typeof EN_WORDFAM !== "undefined" ? EN_WORDFAM : []).map(function (r, i) {
+      var de = d.byFam[i], yrs = de ? de.map(function (x) { return x._exam.year; }).filter(function (v, k, a) { return a.indexOf(v) === k; }).sort().reverse() : [];
+      if (onlyDe && !de) return "";
+      return '<tr data-s="' + esc(r.join(" ")) + '"' + (de ? ' class="en-de"' : "") + "><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + esc(r[3]) + "</td><td>" + esc(r[4]) + (yrs.length ? ' <span class="pill accent" data-tip="Đã ra trong đề CPA">Đề ' + yrs.join(", ") + "</span>" : "") + "</td></tr>";
+    }).join("");
+    body = '<div class="en-tools">' + enSearch("Tìm từ hoặc nghĩa, ví dụ: satisfy, hài lòng…", "enFamTbl") + '<label class="small en-only"><input type="checkbox" data-act="enFamDe"' + (onlyDe ? " checked" : "") + "> Chỉ hiện nhóm đã ra trong đề</label>" + '<span class="small muted"><b id="enFamTbl-n">' + (onlyDe ? Object.keys(d.byFam).length : (EN_WORDFAM || []).length) + "</b> nhóm</span></div>" +
+      '<div class="gd-scroll en-famwrap"><table class="gd-table en-fam"><thead><tr><th>Danh từ</th><th>Động từ</th><th>Tính từ</th><th>Trạng từ</th><th>Nghĩa</th></tr></thead><tbody id="enFamTbl">' + rows + "</tbody></table></div>" +
+      '<p class="small muted" style="margin-top:6px;">Nguồn: tài liệu [GONNAPASS] Bảng các từ loại có cùng nguồn gốc. Dòng tô màu là nhóm từ đã ra trong đề CPA.</p>';
+  } else {
+    var list = d.items.map(function (x) {
+      var it = x.it, fam = x.fam != null ? EN_WORDFAM[x.fam] : null;
+      var q = esc(String(it.prompt).replace(/\s*\(([A-Z][A-Za-z\- ]+)\)/, "").replace(/\s+[A-Z]{3,}\s*\.?\s*$/, "")).replace(/_{3,}/, '<span class="blank">______</span>');
+      return '<div class="en-wf" data-s="' + esc([x.root, x.ans, it.prompt, fam ? fam.join(" ") : ""].join(" ")) + '"><div class="en-wf-h"><span class="en-root">' + esc(x.root.toUpperCase() || "?") + '</span> → <b class="en-ans">' + esc(it.answer) + '</b><span class="pill">' + esc(it._exam.year) + "</span></div>" +
+        '<div class="small">' + q + "</div>" + (fam ? '<div class="en-famrow small muted">' + ["N", "V", "Adj", "Adv"].map(function (l, k) { return fam[k] ? "<span><b>" + l + ":</b> " + esc(fam[k]) + "</span>" : ""; }).join("") + "</div>" : "") + "</div>";
+    }).join("");
+    body = '<div class="en-tools">' + enSearch("Tìm từ gốc hoặc đáp án, ví dụ: satisfy, -ness…", "enWfList") + '<span class="small muted"><b id="enWfList-n">' + d.items.length + '</b> câu</span>' + gdPracticeBtn(["wordform"]) + "</div>" +
+      '<div class="en-wfs" id="enWfList">' + list + "</div>";
+  }
+  return '<p class="muted" style="margin:0 0 10px;">Dạng bài Từ loại (Word formation) chiếm 5 điểm nhưng rất dễ mất điểm vì thiếu tiền tố phủ định hoặc sai số ít/số nhiều. Xem các câu đã ra trong đề, tra bảng họ từ và nắm mẹo nhận diện vị trí từ loại.</p>' + subs + body;
+}
+ACT.enFamSub = function (t) { S.enFamSub = t.getAttribute("data-k"); render(); };
+ACT.enFamDe = function (t) { S.enFamDe = !!t.checked; render(); };
+
+// ---- 4. Ngữ pháp theo đề cương (Phần II - Chuyên đề 7 Ngoại ngữ, tài liệu ôn thi CPA của Bộ Tài chính) ----
+var EN_GRAM = [
+  { k: "be_have", t: "Verbs: to be, to have", vi: "Động từ to be, to have", pts: ["Chia đúng theo chủ ngữ và thì: am/is/are/was/were; have/has/had.", "have dùng như động từ thường (have breakfast) và trợ động từ (have done)."], ex: "She has worked here since 2020." },
+  { k: "modals", t: "Modals", vi: "Động từ khuyết thiếu", pts: ["can/could (khả năng, xin phép), will (đề nghị), shall (gợi ý), should/ought to (lời khuyên), must/have to (bắt buộc), mustn't (cấm), needn't (không cần), used to (thói quen quá khứ).", "Modal + have V3 nói về quá khứ: must have, should have, needn't have."], ex: "You needn't have brought so much money.", st: "modal" },
+  { k: "tenses", t: "Tenses", vi: "Các thì", pts: ["Hiện tại đơn/tiếp diễn, hiện tại hoàn thành (just, yet, already, ever, for, since), quá khứ đơn/tiếp diễn, quá khứ hoàn thành, tương lai (will, going to, hiện tại tiếp diễn).", "Nhận diện thì qua trạng từ thời gian trong câu."], ex: "I haven't seen her since I left school.", st: "httd" },
+  { k: "verbforms", t: "Verb forms", vi: "Dạng của động từ", pts: ["Câu mệnh lệnh; to V và V nguyên thể sau động từ/tính từ; V-ing sau động từ và giới từ, V-ing làm chủ ngữ/tân ngữ.", "Bị động thì hiện tại đơn và quá khứ đơn; V + O + to V; give/take/send/bring/show + tân ngữ; thể sai khiến have/get."], ex: "The report was sent to the manager yesterday.", st: "bd" },
+  { k: "phrasal", t: "Compound verb patterns", vi: "Cụm động từ, động từ đi với giới từ", pts: ["Phrasal verbs: call off, put off, carry on, bring up, get over…", "Động từ + giới từ cố định: depend on, apply for, consist of…"], ex: "They've called off the meeting.", st: "phrasal" },
+  { k: "conditional", t: "Conditional sentences", vi: "Câu điều kiện loại 0, 1, 2, 3", pts: ["Loại 0: sự thật; loại 1: có thể xảy ra; loại 2: trái hiện tại (If I were you…); loại 3: trái quá khứ.", "Unless = If … not."], ex: "If I had read this book, I would have known the answer.", st: "dk23" },
+  { k: "reported", t: "Simple reported speech", vi: "Câu tường thuật", pts: ["Câu trần thuật, câu hỏi, mệnh lệnh với say, ask, tell; lùi thì.", "Câu hỏi gián tiếp, câu hỏi lồng với know, wonder (Did you know what he said?)."], ex: "He asked me if I could help him.", st: "tt" },
+  { k: "interrogatives", t: "Interrogatives", vi: "Câu hỏi", pts: ["what, where, when, who, whose, which, why, how, how much/many/often/long.", "Dạng câu hỏi của mọi thì và động từ khuyết thiếu."], ex: "How long have you worked for this company?" },
+  { k: "nouns", t: "Nouns", vi: "Danh từ", pts: ["Số ít/số nhiều (có quy tắc và bất quy tắc), đếm được/không đếm được với some, any.", "Danh từ trừu tượng, danh từ ghép, sở hữu cách 's/s', a friend of mine."], ex: "There isn't any information about the new tax." },
+  { k: "pronouns", t: "Pronouns", vi: "Đại từ", pts: ["Đại từ nhân xưng, sở hữu, phản thân (myself), it/there, this/that, đại từ bất định (some, any, something…).", "Đại từ quan hệ: who, which, that, whom, whose."], ex: "The accountant who prepared the report has left." },
+  { k: "determiners", t: "Determiners", vi: "Mạo từ, từ hạn định", pts: ["a/an + danh từ đếm được số ít; the + danh từ đã xác định (đếm được hoặc không đếm được)."], ex: "The company bought a new machine last month." },
+  { k: "adjectives", t: "Adjectives", vi: "Tính từ", pts: ["Vị trí trước danh từ và sau be; số đếm, số thứ tự; tính từ sở hữu, chỉ định, chỉ lượng (some, many, much, a few…).", "So sánh hơn, so sánh nhất, (not) as … as, not … enough to, too … to; trật tự tính từ; phân từ làm tính từ; tính từ ghép."], ex: "The storm was too strong for us to go sailing.", st: "tooenough" },
+  { k: "adverbs", t: "Adverbs", vi: "Trạng từ", pts: ["Trạng từ cách thức, tần suất, thời gian (already, just, yet), mức độ (very, too, rather), trình tự (first, next).", "Vị trí trạng từ trong câu; so sánh của trạng từ."], ex: "She could run faster than anyone else in her class.", st: "sosanh" },
+  { k: "prepositions", t: "Prepositions", vi: "Giới từ", pts: ["Giới từ chỉ nơi chốn, thời gian, phương hướng, phương tiện (by, with), like, as, due to, owing to.", "Cụm giới từ (at the beginning of, by means of); giới từ đi sau danh từ, tính từ (afraid of), động từ (laugh at)."], ex: "Due to the heavy rain, the flight was delayed." },
+  { k: "connectives", t: "Connectives", vi: "Từ nối", pts: ["and, but, or, either … or; when, while, until, before, after, as soon as; because, since, as, for.", "so that, (in order) to; so, so … that, such … that; if, unless, although, while, whereas."], ex: "Although he had a good salary, he was unhappy in his job.", st: "despite" }
+];
+function enGramDone() { S.ud.gram = S.ud.gram || {}; return S.ud.gram; }
+function enGramTab() {
+  var done = enGramDone(), n = EN_GRAM.filter(function (g) { return done[g.k]; }).length;
+  var list = EN_GRAM.map(function (g, i) {
+    var on = !!done[g.k];
+    return '<div class="en-gram' + (on ? " done" : "") + '" data-s="' + esc(g.t + " " + g.vi + " " + g.pts.join(" ")) + '"><button class="en-check" data-act="enGramToggle" data-k="' + g.k + '" aria-pressed="' + on + '" data-tip="' + (on ? "Bỏ đánh dấu" : "Đánh dấu đã ôn") + '">' + (on ? icon("check", "sm") : "") + "</button>" +
+      '<div class="en-gram-b"><div><b>' + (i + 1) + ". " + esc(g.t) + '</b> <span class="muted">- ' + esc(g.vi) + '</span></div><ul class="gd-ul small">' + g.pts.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" +
+      '<div class="small en-gram-ex">Ví dụ: <i>' + esc(g.ex) + "</i></div>" + (g.st ? '<button class="btn sm ghost" data-act="enGoStruct" data-k="' + g.st + '">Xem cấu trúc viết lại câu liên quan</button>' : "") + "</div></div>";
+  }).join("");
+  return '<p class="muted" style="margin:0 0 10px;">Phạm vi ngữ pháp theo <b>Phần II - Các vấn đề ngữ pháp cơ bản</b> của Chuyên đề 7: Ngoại ngữ (Tiếng Anh) trong tài liệu ôn thi CPA của Bộ Tài chính. Đánh dấu từng mục khi đã ôn xong để theo dõi tiến độ (lưu theo tài khoản của bạn).</p>' +
+    '<div class="en-prog"><div class="row between"><b>Đã ôn ' + n + "/" + EN_GRAM.length + ' mục</b><span class="small muted">' + pct(n, EN_GRAM.length) + '%</span></div><div class="progressbar" style="margin-top:6px;"><div style="width:' + pct(n, EN_GRAM.length) + '%"></div></div></div>' +
+    '<div class="en-tools">' + enSearch("Tìm chủ điểm ngữ pháp, ví dụ: modal, câu điều kiện…", "enGramList") + '<span class="small muted"><b id="enGramList-n">' + EN_GRAM.length + "</b> mục</span></div>" +
+    '<div class="en-grams" id="enGramList">' + list + "</div>";
+}
+ACT.enGramToggle = function (t) { var k = t.getAttribute("data-k"), d = enGramDone(); if (d[k]) delete d[k]; else d[k] = Date.now(); Sync.touch(); render(); };
+
+// TỰ SINH bởi data/en_toolkit/make_js.py - không sửa tay. Nguồn: [GONNAPASS] Bảng các từ loại có cùng nguồn gốc
+// mỗi dòng: [danh từ, động từ, tính từ, trạng từ, nghĩa]
+var EN_WORDFAM = [["(in) ability (dis)ability","enable","(un)able, (dis)abled","ably","có khả năng"],["absence","","absent","","vắng mặt"],["absorption","absorb","absorbent","","thấm hút"],["absorbent","","absorbtive","","miệt mài"],["","","absorbed","","say mê"],["acceptance","accept","acceptable","","chấp nhận"],["access","","accessible","","phương tiện"],["accident","","accidental","accidentally","Tai nạn, tình cờ"],["accomplishment","accomplish","","","thực hiện /"],["Accuracy inaccuracy","","Accurate inaccurate","accurately","chính xác"],["accusation, the accused, accuser","accuse","accusing","accusingly","Buộc tội"],["Achievement achiever","achieve","achievable","","thành tựu"],["action, actor act, inaction, interaction reaction, transaction activity, inactivity","act activate","acting interactive (in) active proactive","(in) actively","hành động"],["addition","add","additional","","cộng, thêm vào"],["advantage, disadvantage","","advantageous, disadvantaged","advantageously","Ưu điểm"],["Advertising advertiser advertisement","advertise","","","quảng cáo"],["Advice adviser","advise","advisable: inadvisable, advisory","","khuyên"],["(dis) agreement","(dis) agree","(dis) agreeable","(dis) agreeably","đồng ý"],["agriculture","","agricultural","","nông nghiệp"],["alphabet","","alphabetical","","Bảng chữ cái"],["aim","aim","aimless","aimlessly","Mục tiêu"],["amazement","amaze","amazed, amazing","amazingly","Ngạc nhiên"],["amusement","amuse","amusing / amused","","làm buồn cười"],["anger","anger","angry","angrily","sự giận dữ"],["announcement, announcer","announce","(Un)announced","","Thông báo"],["(dis)appearance","(dis) appear reappear","appearent","apparently","xuất hiện"],["anxiety","","anxious","","sự lo lắng"],["application","apply","applicable, applied","","xin việc"],["applicant","","","","ứng viên"],["appreciation","appreciate","appreciable, appreciative","appreciatively","Tán thành"],["(dis)approval","(dis)approve","(dis)approving","approvingly","khẳng định"],["approximation","approximate","approximate","approximately","Xấp xỉ"],["argument","argue","argumentative arguable","arguably","cãi nhau"],["arrangement","(re)arrange","","","Sắp xếp"],["arrival","arrive","","","tới, đến"],["art, artist, artistry","","(artistic), artful","(artistically)","mỹ thuật"],["assistance","assist","","","giúp đỡ"],["assistant","","","","trợ lý"],["astonishment","astonish","astonished, astonishing","","làm cho ngạc nhiên"],["attachment","Attach, detach","attached, unattached, detachable","","Tấn công"],["attendance, attendant","attend","attendant","","tham dự"],["attention","","(in)attentive","attentively","sự chú ý"],["Attraction attractiveness","attract","(un)attractive","attractively","sự chú ý"],["automation","(automate)","automatic","automatically","tự động hóa"],["authority, authorization","authorize","authoritarian, authoritative, unauthorized","","Quyền lực"],["availability","","available, unavailable","","Sẵn có"],["avoidance","avoid","avoidable, unavoidable","","Tránh"],["awareness","","(un)aware","","sự nhận thức"],["Base the basics, basis","base","Basic baseless","basically","nền tảng"],["Birth bearer","Bear (born/born)","bearable, unbearable","","sinh ra"],["beat, beating","beat","unbeatable, unbeaten","","Đánh bại"],["Beauty beautician","beautify","beautiful","beautifully","làm cho đẹp"],["beginner, beginning","begin","","","Bắt đầu"],["(mis)behaviour US: (mis) behavior","(mis)behave","behavioural/US behavioral","","cư xử / đối xử"],["(dis)belief (un)believer / (dis)believer","(dis)believe","(un)believable","(un)believable","tin tưởng"],["the boil, boiler","boil","Boiling, boiled","","Sôi"],["Blood bleeding","bleed","Bloody bloodless","","chảy máu"],["Boredom bore","bore","boring / bored","boringly","làm buồn"],["break, breakage, outbreak","break","(un) breakable broken, unbroken","","vở / bể"],["Breath breather, breathing","breathe","breathless","breathlessly","thở, hít"],["brother, brotherhood","","brotherly","","Anh / em trai"],["broadness, broadth","broaden","broad","broadly","mở rộng"],["build, builder, building","(re)build","","","Xây dựng"],["burn, burner","Burn (burnt)","burning, burnt","","Đốt"],["burial","bury","buried","","Chôn cất"],["calculation, calculator","calculate","(in)calculable calculated, calculating","","tính tốn"],["calm","calm","calm","calmly","bình tĩnh"],["calmness","","","","êm đềm"],["capacity","","(in)capable","","khả năng"],["care (of) carefulness carelessness care","care (for)","careful careless, caring, uncaring","carelessly","cẩn thận"],["Cash, cashier","","","","Tiền mặt"],["cause","cause:","","","nguyên nhân"],["center, centre (de)centralization","","central","centrally","trung tâm"],["(un)certainty","","(un)certain","certainly","sự chắc chắn"],["Celebration celebrity","celebrate","celebrated, celebratory","","Kỷ niệm"],["Change challenger","change","(un)changeable challenging","","thay đổi"],["chemistry","","chemical","chemically","hóa học"],["chemical","","","","chất hóa học"],["chemist","","","","nhà hóa học"],["child","","childish-childlike childless","","trẻ con"],["choice","choose","","","chọn lựa"],["Circle, semicircle, circulation","","circular","circle, circulate","Vòng tròn"],["Cleanliness cleaner, cleaning cleanliness","clean","(un)clean","cleanly","lau chùi, sạch"],["clearness","","clear, unclear","clear clearly","Làm sạch"],["cloth, clothes, clothing","clothe","","","mặc quần áo"],["cloud close, closure closeness","close","cloudy, cloudless closed, closing close","","mây"],["collection, collector","collect","collective","collectively","sưu tầm"],["Colour /US color colouring/US coloring","","coloured, colourful discoloured/US discolored","","màu sắc"],["combination","combined","combine","","kết hợp"],["common","","common","commonly","phổ biến, chung"],["Communication communicator","communicate","(un)communicative","","giao tiếp"],["commitment","","noncommittal, committed","commit","Giao phó"],["comparison","compare","Comparative comparable, incomparable","comparatively","so sánh"],["competition","compete","","","thi đua, người thi"],["competitor","","","","đấu"],["(dis)comfort","comfort","(un) comfortable comforting","(un)comfortably","làm thoải mái"],["","","common","commonly","thông thường"],["complication","complicate","complicated, uncomplicated","","Phức tạp"],["complaint","complain","","","than phiền"],["Completion incompleteness computer, computing, computerization","complete computerize","(in) complete","(in) completely","hồn tất"],["concentration","concentrate","concentrated","","tập trung"],["concern","concern","concerned, unconcerned","","Quan tâm"],["conclusion","conclude","conclusive","conclusively","kết luận"],["(pre)condition conditioner, conditioning","condition","(un)conditional","conditionally, unconditionally","điều kiện"],["confidence","confide","Confident confidential","Confidently conditionally","sự tự tin"],["confirmation","confirm","(un)confirmed","","Xác nhận"],["confusion","confuse","confused, confusing","confusingly","Từ chối"],["connection","(dis)connect","(in)connected, (dis)connected","","Kết nối"],["subconscious, unconscious, (un)consciousness","","(un)conscious, subconscious","(un)consciously","Tỉnh táo"],["conservation","conserve","","","bảo tồn"],["consequence","","consequent, inconsequential","consequently","Hậu quả"],["consideration","(re)consider","considerable, (in)considerate, considered","considerably, considerately","Xem xét"],["","contaminate","contaminated","","ô nhiễm"],["continent","","continental","","đại lục"],["Continuation continuity","(dis)continue","Continuous continual, continued","continuously","tiếp tục"],["contribution, contributor","contribute","contributory","","Đóng góp"],["control, controller","control","controlling, uncontrollable","uncontrollably","Kiểm sốt"],["(in)convenience","","(in)convenient","conveniently","Thuận tiện"],["","convince","convinced, (un)convincing","","convincingly"],["cook – cooker – cookery","cook","uncooked","","nấu ăn"],["cool, coolness","cool","cool","coolly","Mát"],["","count","(un) countable countless","","đếm"],["correction, correctness","correct","(in)correct, corrective","correctly, incorrectly","Đúng"],["(Re)count","encourage (Re)count","courageous (Un)countable, countless","","Động viên"],["cover, coverage, covering","","undercover, (un)covered","undercover","Che đậy"],["crime, criminal, criminologist","incriminate","criminal, incriminating","criminally","Tội phạm"],["critic, criticism","criticize","(un)critical","critically","Phê bình"],["crowd, overcrowding","crowd","crowded, overcrowded","","Tụ tập"],["cruelty","","cruel","cruelly","Độc ác"],["(out)cry","cry","crying","","Khóc"],["(sub) culture","","Cultural cultured","culturally","văn hóa"],["cure","cure","cured, incurable","","Chữa trị"],["Custom customer, customs","accustom","customary","customarily","thói quen"],["curiousity","","curious","curiously","Tò mò"],["cut, cutting","(Under)cut","cutting","","Cắt"],["damage, damages","damage","(Un)damaged","","Thiệt hại"],["danger","endanger","dangerous","dangerously","sự nguy hiểm"],["dare, daring","dare","daring","daringly","Dám"],["dark, darkness","darken","dark","","làm đen"],["date","date, predate","dated, outdated","","Ngày tháng"],["Day midday","","daily","daily","ngày"],["the deaf, deafness","deafen","deaf","","điếc"],["dead, death","Deaden die","dead, deadly, deathly","deadly, deathly","chết"],["deal, dealer, dealings","deal","","","Số lượng"],["deceit, deceiver, deception","deceive","deceitful, deceptive","deceptively","Lừa gạt"],["(In)decision","decide","(in) decisive (un)decided","(in) decisively","quyết định"],["Decoration decorator","decorate","decorative","","trang hồng"],["defeat, defeatism, defeatist","defeat","undefeated, defeatist","","Đánh bại"],["Defence US defense, defendant, defender","defend","defenceless/US defenseless, indefensible, defensive","","bảo vệ"],["Deep depth","deepen","Deep deepening","deep, deeply","làm sâu hơn"],["deficiency definition","define","deficient (In)definite","indefinitely","sự giảm thiểu"],["delicacy","","delicate","delicately","duyên dáng"],["delivery","deliver","","","giao"],["deliverer","","","","phân phát"],["delight","delight","delightful","delightfully","Làm sung sướng"],["demand, demands","demand","(un)demanding","","Đòi hỏi"],["democracy, democrat","","(un)democratic","democratically","Cộng hòa"],["demonstration, demonstrator","demonstrate","demonstrable, demonstrative","demonstrate","Biểu tình"],["denial","deny","(Un)deniable","undeniably","Chối cãi"],["(in) dependence dependant dependency","depend (on)","(in) dependent dependable","(in) dependently","phụ thuộc"],["description","describe","describable, indescribable, nondescript, descriptive","descriptively","Miêu tả"],["desire","desire","(Un)desirable (un)desired","","Mong muốn"],["Destruction destroyer","destroy","Destructive indestructible","destructively","phá hủy"],["development","develop","developing","","phát triển"],["Determination determiner","determine","(in)determined predetermined","determinedly","quyết tâm"],["Developer (re) development","(re)develop","developing, undeveloped","","Phát triển"],["dictation","dictate","","","đọc chính tả"],["(in)difference","Differ, differentiate","(in)different","differently","làm khác"],["difficulty","","difficult","","sự khó khăn"],["direction, director","(re)direct","(in) direct","(in) directly","chỉ, bảo, thẳng, gởi"],["dirt","dirty","dirty","dirtily","sự dơ bẩn"],["disappointment","disappoint","disappointed","Disappointedly","làm thất vọng"],["","","disappointing","disappointingly","sự thất vọng"],["disaster","","disastrous","disastrously","Thiên tai"],["disciplinarian, discipline","discipline","disciplinary, (un) disciplined","","Kỷ luật"],["Discovery discoverer","discover","","","khám phá"],["discussion","discuss","","","thảo luận"],["distance","","distant","distantly","khoảng cách"],["distribution disturbance","distribute disturb","distributive undisturbed, disturbing","disturbingly","phân phối"],["(sub) division divorce, divorcee","(sub) divide divorce","(in) divisible divorced","","phân chia"],["do, doing","do, outdo, overdo, redo, undo","done, overdone, undone","","Làm"],["doubt, doubter","doubt","undoubted, doubtful, doubtless","undoubtedly, doubtfully","Nghi ngờ"],["dream, dreamer","dream","dream, dreamless, dreamy","dreamily","Mơ"],["drainage","drain","","","rút nước"],["dress, dresser, dressing","dress, redress, undress","(un)dressed, dressy","dressily","Aên mặc trang điểm"],["drink, drinker, drinking, drunk, drunkenness","drive","driving","","Lái xe"],["due, dues","(Un)due","","due, duly, unduly","Nợ"],["dust","","dusty","","bụi"],["earner, earnings","earn","","","Kiếm (tiền)"],["earth","","Earthy unearthly","unearth","trái đất"],["(un)ease, easiness","ease","easy","Easily easy","dễ dàng"],["economy economics, economist","economize","Economical (Un)economic(al)","economically","kinh tế"],["education","educate","educational, (un) educated","educationally","giáo dục"],["Effect effectiveness, ineffectiveness","affect","(in) effective (in)effectual","(in) effectively","ảnh hưởng"],["effort","","effortless","effortlessly","Cố gắng"],["election, re- election, elector, electorate","elect, re-elect","(Un)elected, electoral","","Bầu cử"],["Electricity electrician","electrify","electric, electrical","electrically","điện"],["electronics","","electronic","","Điện"],["embarrassment","embarrass","embarrassed, embarrassing","","làm bối rối"],["emission","emit","","","thốt ra"],["(un) employment employer, employee","employ","(un) employed","","thuê mướn"],["encouragement","encourage","encouraged","","khuyến khích"],["end","end","endless","","kết thúc"],["energy engineer","","energetic","energerically","năng lượng"],["enjoyment","enjoy","enjoyable","enjoyably","thích"],["enrichment","enrich","rich","richly","làm giàu"],["Entrance entrant, entry environmentalist","enter","","","bước vào"],["entertainer, entertainment","entertain","entertaining","entertainingly","Giải trí"],["enthusiasm, enthusiast","enthuse","(Un)enthusiastic","(un)enthusiastic ally","Nhiệt tình"],["Environment environmentalist","","environmental","","môi trường"],["(In)equality","equalize","(Un)equal","(Un)equally","Công bằng"],["equipment","equip","","","trang bị"],["erosion","erode","","","làm xói mòn"],["escape, escapism","escape","(In)escapable","(In)escapably","Chaỵ trốn"],["essence, essentials","","essential","essentially","Thiết yếu"],["establishment estimate, estimation","establish estimate, overestimate","estimated","","thiết lập"],["event, non-event","","(Un)eventful, eventual","eventfully, eventually","Sự kiện"],["Examination cross- examination, exam","Examine cross-examine","","","khám xét"],["excellence","excel","excellent","excellently","Tuyệt vời"],["","exchange","","","Trao đổi"],["excitement","excite","excitable, excited, exciting","excitedly, excitingly","Hào hứng"],["Expectation expectancy","expect","expectant, expecting, (un) expected","","mong đợi"],["(in) experience","experience","(in) experienced","","kinh nghiệm"],["Experiment","experiment","experimental","experimentally","thử nghiệm"],["Explanation explaining","explain","Explanatory unexplained, explicable","","giải thích"],["explosion","explode","Explosive","explosively","nổ"],["explosive","","exploding","","bùng nổ"],["exploration","explore","","","thám hiểm"],["explorer","","","","(nhà)"],["expression","express","expressive","expressively","Diễn đạt"],["extinctive","","extinct","","sự tiệt chủng"],["extremity, extreme extremist, extremity","extreme, extremist","extreme","extremely","điểm tột cùng, cực kỳ"],["fact","","factual","factually","sự kiện"],["failure","fail","(Un)failing","","thất bại"],["Faith faithfulness","","(un) faithful","(un) faithfully","trung thành"],["(un) familiarity","familiarize","(un) familiar","(un)familiarly","làm cho (ai) quen"],["family","","","","việc gì"],["fame","","famed, (in)famous","(In)famously","Danh tiếng"],["fat","","fat, fattening, fatty","fatten","Béo"],["fashion fastener","(Un)fasten","(un)fashionable","(un)fashionably","thời trang"],["fault","fault","faultless, faulty","faultlessly","Lỗi"],["favour","favour","favourable","favourably","Ưu đãi"],["fear","fear","fearful, fearless","fearfully, firmly","lo sợ"],["","","","fearlessly","ghê sợ"],["Feeling feel, feelings","feel","(Un)feeling","","cảm thấy"],["fertilizer","fertilize","","","làm màu mỡ"],["(Non)fiction","","fictional","","Tiểu thuyết"],["Fill refill, filling","fill","full (of) filling","","làm đầy"],["","","filled (with)","","lắp đầy"],["final, semifinal","finalize","final","","Chung kết, cuối"],["finalist","","","","cùng"],["finish","","finished, unfinished","","Kết thúc"],["firmness, infirmity","","firm, infirm","firmly","Vững chắc"],["fish, fishing","fish","fishy","fishily","Cá"],["fit, fittings","fit","fitted, fitting","fittingly","Vừa, cân đối"],["fix, fixation, fixture","fix","transfixed, (un)fixed","","Sửa chữa"],["flat","flat","flatten","flat, flatly","Bằng phẳng"],["flower","flower","flowered/flowery, flowering","","Hoa"],["fluency","","fluent","fluently","lưu lốt"],["flight","fly","","","bay, chuyến bay"],["fold, folder","(Un)fold","folded, folding","","Gấp"],["follower, following","follow","following","","Theo"],["fool, foolishness","","foolish","foolishly","người ngốc"],["foolball, footballer","","","","bóng đá"],["force","force","forceful, forcible","forcefully, forcibly","Bắt buộc"],["forgetfulness","forget","(un) forgettable","forgetfully","quên"],["","","forgetful","","quên lãng"],["form, formation transformation","Form form, reform, transform","reformed","","hình thức"],["formality","formalize","(in)formal","(in)formally","Trang trọng"],["fortune","","(un) fortunate","(un) fortunately","may mắn"],["foundation, founder","found","fundamental","","thành lập"],["freebie, freedom","free","free","freely","Tự do"],["freeze, freezer, freezing","freeze","freezing, frozen","","Đóng băng"],["(In)frequency","frequent","(In)frequent","(In)frequently","Thường xuyên"],["Freshness refreshments","freshen, refresh","Fresh refreshing","freshly, refreshingly","tươi"],["friend, friendship","befriend","friendly","","bạn bè"],["friendliness","","friendless","","tình bạn"],["fright","frighten","frightened","frighteningly","sợ hãi"],["","","frightening, frightful","frightfully","lo sợ"],["fruit, fruition","","fruitful, fruitless, fruity","fruitfully, fruitlessly","Hoa quả"],["fund, refund, funding","fund, refund","funded","","Quỹ"],["furnishings, furniture","furnish","furnished, unfurnished","","Đồ đạc"],["garden, gardener, gardening","garden","","","Làm vườn"],["generalization","generalize","general","","nói chung"],["generosity","","generous","generously","rộng lượng"],["gentleness","","gentle","","Nhẹ nhàng"],["geography","","geographical","","địa lý, (học)"],["gladness","gladden","glad","gladly","Vui"],["glass, glasses","","glassy","","Thủy tinh"],["Goodness goods good, goodies","","good","","lòng tốt, tốt"],["Government","govern","governmental","governmentally","thống trị"],["governor","","governing","","cai quản"],["graduation","graduate","","","tốt nghiệp"],["graduate (In)gratitude","","(Un)grateful","","học xong"],["greatness","","great","greatly","Vĩ đại"],["green, greenery, greens","","green","","Xanh"],["ground, underground, grounding, grounds","ground","groundless, underground","underground","Mặt đất"],["Growth grower, undergrowth","Grow outgrow","growing, grown, overgrown","","mọc lên"],["guidance, guide","guide","","","hướng dẫn"],["guilt, guiltiness","","guilty","guiltily","Hướng dẫn"],["habit","","habitual","habitually","thói quen"],["hair, hairiness","","hairless, hairy","","Tóc"],["hand, handful handle, handler, handling","hand","underhand, handy handle","","Tay"],["hanger","","hanging","hang, overhang","Treo"],["(un)happiness","","(un) happy","(un)happily","hạnh phúc"],["Hardeness hardship","harden","hard","hard, hardly","cứng rắn"],["Harm harmfulness","harm","(Un)harmed","harmlessly","hư hại"],["","","harmful, harmless","","tệ hại"],["","hate","hateful","hatefully","căm ghét"],["head, heading, overheads","head, behead","overhead, heady","overhead","Đầu"],["health","","(un) healthy","(un) healthily","sức khỏe"],["hearing","hear, overhear","unheard, unheard of","","Nghe"],["Heart","","hearty, heartless heartened, heartening","heartily, heartlessly","trái tim"],["heat, hotness heater, heating","Heat overheat","Hot (un)heated","heatedly","nóng"],["Height heights","heighten","heightened","highly","chiều cao"],["help, helpfulness","help","(un)helpful","helpfully","sự giúp đỡ"],["helper, helping Highness historian","","helpless High","helplessly high","giúp đỡ"],["history","","historical, (pre) historic","historically","lịch sử"],["hold, holder, holding","hold","","","Cầm, nắm"],["home","home","homeless, homely","home","Nhà"],["(dis) honesty","","(dis) honest","(dis) honestly","trung thực"],["hope","hope","hopeful, hopeless","hopefully","hy vọng"],["","","","hopelessly","niềm hy vọng"],["horror","horrify","horrible","horribly","kinh ngạc"],["hour","","hourly","","giờ"],["House","","household","","Ngôi nhà"],["hope, hopefulness, hopelessness","hope","hopeful, hopeless","hopefully, hopelessly","Hi vọng"],["human, humanism, (in)humanity","","(in)human, superhuman","humanly, humanely","Con người"],["hunger","","hungry","hungrily","đói"],["hury","hurry","hurried","hurriedly","vội vàng"],["hurt","hurt","unhurt, hurtful","hurtfully","Đau"],["ice, icicle, icing","ice","icy","icily","Băng"],["identification, identity","identify","identifiable, unidentified","","Nhân ra"],["ignorance","ignore","ignorant","ignorantly","phớt lờ"],["illness","","ill","","bệnh"],["illiteracy","","iliterate","","nạn mù chữ"],["illustration","illustrate","illustrative","","minh họa"],["imagination","imagine","imaginary","","tưởng tượng"],["","","immediate","immediately","ngay lập tức"],["importance","","important","","quan trọng"],["impression","impress","impressionable, impressive","impressively","Aán tượng"],["improvement","improve","improved","","cải thiện"],["inclusion","include","inclusive","inclusively","bao gồm"],["increase","increase","increased","","Tăng"],["Industry","industrialize","Industrial","industrially","công nghiệp"],["industrialist, industrialization","","industrialized industrious","industriously","cần cù"],["infection (Dis)infectant","(dis)infect","infectious","infectiously","Tiêm"],["inflation","inflate, deflate","inflatable, inflated, inflationary","","Lạm phát"],["influence","influence","","","sự ảnh hưởng"],["Information informant, informer","(mis)inform","(un)Informative (un)informed","","thông tin"],["injury","injure","(Un)injured","","Bị thương"],["innocence","","innocent","","Vô tội"],["insistence","insist","insistent","insistently","Nhấn mạnh"],["instance, instant","","Instaneous, instant","Instaneously, instantly","Aên liền"],["Instruction instructor","instruct","instructive","instructively","chỉ dẫn"],["intelligence","","(un)intelligent (un)intelligible","intelligently","thông minh"],["Intention intent","intend","(un)intentional (un)intended","(un)intentionally","ý định"],["intensify","intensify","intense","intensely","tăng cường"],["interest","interest","(Dis)interested, (un)interested, interesting","interestingly","Quan tâm"],["interview","interview","","","phỏng vấn"],["interviewer interviewee interruption","interrupt","(un)interrupted","","(cuộc) phỏng"],["intimacy","","intimate","intimately","sự thân mật"],["introduction","introduce","introductory","","giới thiệu"],["invention","(re)invent","inventive","inventively","phát minh"],["inventor inventiveness","","","","nhà phátminh"],["Invitation invite","invite","(un)invited, inviting","invitingly","mời, lời mời"],["involvement","involve","(un)involved","","Liên quan"],["irrigation","irrigate","","","làm thủy lợi"],["item","itemize","itemized","","Khoản"],["jealousy","","jealous","jealouly","ghen tuông"],["job","","jobless","","công viêc"],["joke, joker","joke","","jokingly","Trò đùa"],["journal, journalism, journalist","","journalistic","","Nhà báo"],["joy","rejoyce","joyful, joyess","joyfully, joyessly","vui mừng"],["judge, judg(e)ment","judge","judgmental","","Quan tòa"],["juice, juices","","juicy","","Nước hoa quả"],["justice","justify","just","justly","chứng minh"],["keenness","","keen (on)","keenly","hăng hái"],["keep, keeper, keeping","keep","kept","","Giữ"],["kill, overkill, killer, killing","kill","","","Giết"],["(un)kindness","","(un)kind","(un)kindly","tử tế"],["landing","land","","","hạ cánh"],["knowledge","know","knowledgeable","(un)knowingly","biết"],["","","(un) known (un)knowing","","kiến thức"],["enlargement","enlarge","large","","mở rộng"],["lateness","","late","late","trễ"],["","","","lately (gần đây)","muộn"],["Laughter laugh","laugh","laughable","laughably","cười, vui cười"],["Law lawyer, outlaw","","(un) lawful","(un) lawfully","pháp luật"],["","","(il) legal","(il) legally","hợp pháp"],["laziness","","lazy","lazily","lười biếng"],["leader, leadership","lead","leading","","lãnh đạo"],["lead","","","","nhà lãnh đạo"],["learner, learning","learn","(Un)learned","","Học"],["legality, illegality, legalization","legalize","illegal","(il)legally","Hợp pháp"],["length","lengthen","lengthy, long lengthening","lengthily","Chiều dài"],["Lie liar","lie","lying","","nói dối"],["light, lighting lighting, lightness","light","light, lighten","lightly","đốt, thấp"],["","limit","(un) limited","","giới hạn"],["life","live","alive, live, lively","","sinh sống"],["(Dis)like, liking likelihood","(dis)like","Likeable (un)likely","likely","Thích"],["limit, limitation, limitations","limit","(un)limited","","Giới hạn"],["literature, literacy","","(il)literate literary","","Văn học"],["liveliness, living","live, outlive, relive","live, lively, living","live","Sống"],["local, location, relocation","(Dis)locate, (re)l ocate","local","locally","Địa phương"],["lock","lock, unlock","(un) lock","","khóa"],["logic","","(il) logical","(il) logically","tư duy logíc"],["loss, loser","lose","lost","","mất, thất lạc"],["love, lover loveliness","love","Lovely (un)lovable, loveless","lovingly","yêu, ưu thích"],["low","lower","low, lower, lowly","low","Thấp"],["luck","","(un) lucky","(un) luckily","vận may"],["machine, machinery, mechanic mechanics, mechanism, machinist","","mechanical, mechanized","mechanically","Máy"],["magic","","magical","magically","yêu thuật"],["magican","","","","nhà ảo thuật"],["","","main","mainly","chính"],["majority","","major","","đa số"],["(re)make, maker, making","(Re)make","(un)made","","Làm"],["Man manhood, mankind, manliness mannishness","","human, manly, (un)manned, mannish","mannishly, manfully","đàn ông"],["management","manage","(Un)manageable","","quản lý"],["manager manageress","","manage, managerial","","nhà quản lý"],["manufacture","manufacture","manufactural","","sản xuất"],["manufacturer","","","","nhà sản xuất"],["marriage","(re)marry","(un) married marriageable","","kết hôn"],["Material materialism, materialist, materials, materialization","","(Im)material materialistic","","nguyên liệu"],["mathematics","","mathematical","","tốn học"],["mathematician","","","","nhà tốn học"],["(im) maturity","","(im) mature","","sự trưởng thành"],["mechanic","mechanize","mechanical","mechanically","cơ khí hóa"],["meaning meaningfulness","mean","meaningful, meaningless","meaningfully, meaninglessly","có nghĩa là"],["medicine medication, medicine","medicate","medical medicated, medicinal","medically","y học, thuốc"],["meeting","meet","","","gặp"],["memory memorial","memorize","memorable","memorably","ghi nhớ"],["mentality method, methodology","","mental methodical, methodological","mentally methodically","tinh thần"],["military militancy, militant, the military, militia, militant, militarist, militarism","militarize","military militaristic","","quân sự hóa"],["mind (re)minder","mind","mindful, mindless","","trí óc"],["mindlessness","","","","tư tưởng"],["mine, mineral","","mineral","","khống"],["minimum, minimization","minimize","minimal, minimum, minimalist","minimally","Tối thiểu"],["miracle","","miraculous","miraculously","kỳ diệu"],["miss","miss","missing","","Nhớ, bỏ lỡ"],["mistake","mistake","(un)mistaken","mistakenly","hiểu lầm"],["mixture mix, mixer","mix","mixed","","trộn lẫn"],["modernity, modernization","modernize","modern, modernistic","","Hiện đại"],["moment","","momentary, momentous","momentarily","Khoảnh khắc"],["money","","monetary","","tiền tệ"],["month","","monthly","","tháng"],["mood, moodiness","","moody","","Thức"],["moon","","lunar, moonless","","mặt trăng"],["moral, morals, morality, immorality","moralize","amoral, (im)moral, moralistic","morally","Đạo đức"],["mother motherhood","","motherly","","mẹ"],["mountain","","mountainous","","núi"],["Movement mover removal, remover move","(re)move","movable unmoved, moving","movingly","di dời"],["murder, murderer","murder","murderous","murderously","Giết người"],["multiphlication","multiphy","","","nhân"],["music, musician musicianship, musicality, musicologist, musicology","","(un)musical","musically","âm nhạc, nhạc sĩ"],["name","(Re)name","(Un)named, nameless","namely","Tên"],["nation, nationality","","national","nationally","quốc gia"],["multinational, nationalism, nationalist, nationality nationalization","","","","quốc tịch"],["Nature naturalness the supernatural, naturalization, naturist, naturism","","Natural supernatural","naturally","tự nhiên"],["necessity","necessitate","(un)necessary","(un)necessarily","cần thiết"],["need, needs","need","needful","","cần"],["Nerve nerves, nervousness","unnerve","Nervous nervy, nerveless, unnerving","Nervously unnervingly nervelessly","dây thần kinh"],["news, renewal, newness night, midnight","renew","new, renewable, renewed overnight, nightly, nights","newly, anew","Mới"],["Noise noisiness","","noisy","noisily","ồn ào"],["normality/US normalcy, abnormality norm","normalize","normal, abnormal","normally, abnormally","Bình thường"],["north, northerner","","north, northerly, northern, northward(s), northbound","north, northward(s), northbound","Phía bắc"],["notice","notice","Noticeable unnoticed","noticeably","chú ý"],["novel, novelist","","","","tiểu thuyết"],["Number numeral","number, outnumber, enumerate numerate","innumerable, numerical, numerous numbered","","Số"],["nurse, nursery, nursing","nurse","","","Y tá"],["(dis) obedience","(dis) obey","(dis) obedient","(dis) obediently","tuân theo"],["occasion","","occasional","occasionally","dịp, cơ hội"],["occupation","occupy","occupational, occupied (with)","","chiếm giữ"],["(Dis)order","","","","Yêu cầu"],["Offense US offense, offender, offensive","offend","(in)offensive","(in)offensively","xúc phạm"],["office, officer, official, officialdom","","(un)official","","Văn phòng"],["offer","offer","(Dis)ordered, (Dis)orderly","","Đề nghị"],["omission","omit","","","bỏ đi"],["the open, opener opening, openness","","open, opening","","Mở"],["operation, operator cooperation, operative","Operate cooperate","operatative","operationally","hoạt động"],["opposition, opposite","oppose","opposed, opposing, opposite","opposite","Đối diện"],["option","opt","optional","optionally","Tự chọn"],["(Dis)order","","(Dis)ordered (Dis)orderly","","Đặt hàng"],["(dis)organization (Re)organization, organizer","(dis)organize reorganize","organized","","tổ chức"],["origin, original, originality, original","originate","(un)original","originally","Nguồn gốc"],["owner, ownership","(dis)own","","","sở hữu"],["pack, package, packaging, packet","unpack, package","packed","","Đóng gói"],["pain","","Painful painless pained","painfully","sự đau đớn"],["paint, painter, painting","paint","","","Sơn"],["parents","","parental","","ba mẹ"],["Part counterpart, parting, partition","part, partition, depart, impart","(im)partial","partially part, partly","phần, một số"],["","","particular","particularly","đặc biệt"],["overpass, underpass, passage passing","pass","passing, passable","","Vượt qua"],["(im) patience patient","","(im) patient","(im) patiently","Kiên nhẫn"],["pay, (re)payment, payee, payer, payoff, payback, payout","(re)pay","unpaid, underpaid","","trả, chi trả"],["peace","pacify","peaceful","peacefully","hòa bình"],["perception","perceive","","","nắm, hiểu"],["(im)perfection, perfectionist perfectionism","perfect","(Im)perfect","perfectly","Hồn hảo"],["Permission permit, permissiveness","permit","(im)permissible","","cho phép"],["Person personality","Personify personallize","Personal impersonal, personalized","personally","người"],["Persuasion persuasiveness","Persuade dissuade","persuasive","persuasively","thuyết phục"],["pharmacy","","pharmaceutical","","dược sĩ, bào chế"],["pharmacist","","","","thuốc"],["photo, photograph, photographer","photograph","photogenic, photographic","","Aûnh"],["picture","picture","pictorial, picturesque","","Bức tranh"],["pity","","pitiful","pitifully","đáng tiếc"],["place, placement, displacement, replacement","place, (dis)place, replace","misplaced","","Nơi chốn"],["plan, planner, planning","plan","(Un)planned","","Kế hoạch"],["plant, transplant, plantation, planter","plant, transplant","","","Cây"],["play, interplay, replay, player, playfulness, playback, playoff","play, outplay, replay, downplay","playful, playable","playfully","Chơi"],["(dis)pleasure pleasantry","please","(un) pleasant (dis)pleased pleasing, pleasurable","(un) pleasantly","vui lòng"],["poem, poet, poetry","","poetic","poetically","Thơ"],["point, pointer, pointlessness","point","pointed, pointless, pointy","pointlessly, pointedly","Chỉ"],["poison","poison","poisonous","poisonously","bỏ thuốc độc"],["(im) politeness","","(im) polite","(im) politely","lịch sự"],["politics, politician","politicize","Political politicized","","chính trị"],["politicking","","","","nhà chính trị"],["pollution, pollutant","pollute","polluted","","làm ô nhiễm"],["(un)popularity","popularize","(un)popular","popularly","Phổ biến"],["population","populate","(Un)populated, populous","","Dân số"],["(im)possibility, the impossible","","(Im)possible","(Im)possibly","Có thể"],["possession","possess","possessive","","sở hữu"],["post, postage","post","postal","","Bưu điện"],["potential","","potential","potentially","tiềm năng"],["poverty","","poor","","nghèo"],["Power superpower, powerlessness","(Em)power, overpower","Powerful overpowering, powerless","powerfully","quyền lực"],["Practice practicalities, practicality practicability practice, practitioner","Practise practise/US practice","(im) practical Practicable practised/US practiced, practising/ US practicing","(im) practically","thực hành"],["precision","","(Im)precise","precisely","Chính xác"],["preference","prefer","Preferential preferable, preferred","preferentially","thích…. hơn"],["Preparation preparations, preparedness","prepare","Preparatory unprepared","","chuẩn bị"],["Presentation, presenter","present","","","trình bày"],["preservation","preserve","preservable","","bảo quản"],["press, pressure","press, pressure/pressuri ze, depress, repress","pressed, pressing, pressurized","","Aùp lực"],["prevention","prevent","preventive","","ngăn cản"],["price","price","overpriced, priceless, pricey/pricy","","Giá cả"],["pride","","proud","proudly","tự hào"],["print, printer, printing","print","printed, printable","","In"],["prison, prisoner, imprisonment","","imprison","","Nhà tù"],["Privacy private, privatization","","private","privately","riêng tư"],["probability","","(Im)probable","(Im)probably","Có thể"],["process, processing, procession, processor","process","processed, processional","","Quá trình"],["produce, producer, product, production, reproduction","(Re)produce","(un)productive productive, counterproductive","productively","Sản xuất"],["profession, professional, professionalism","","unprofessional","professionally","Nghề nghiệp"],["profit, profitability, profiteer profiteering","profit","(Un)profitable","profitably","Lợi nhuận"],["Progress progression","progress","progressive","progressively","Tiến bộ"],["provision","provide","","","cung cấp"],["proof","prove","provable","","chứng minh"],["protection, protector, protectionism protectorate protectionist","protect","(un)protected, protective","protectively","Bảo vệ"],["provider, provision, provisions","provide","provisional","provisionally","Cung cấp"],["Public public, publication, publicist, publicity","publicize","Public","publicly","công cộng"],["publisher, publishing","publish","(un)published publish","","Xuất bản"],["punishment","punish","punishable, punishing","punishingly","Trừng phạt"],["purification, purist, (im)purity purifier","purify","(Im)pure","purely","Trong lành"],["purpose, purposelessness","","purposeful, purposeless","purposefully, purposely","Mục đích"],["push, pusher, pushiness","push","pushed, pushy","","Đẩy"],["(dis)qualification qualifier","(Dis)qualify","(Un)qualified","","Bằng cấp"],["quarter, quarters","quarter","quarterly","quarterly","Góc, phần tư"],["question, questioning, questioner, questionnaire","question","(Un)questionable","(Un)questionabl y","Câu hỏi"],["(Dis)quiet","quieten/quiet","quiet","quietly","Yên tĩnh"],["Race racism, racist","race","racial multiracial","racially","sắc tộc"],["rain","rain","rainy","","mưa"],["rarity","","rare, rarefied, rarified","rarely","Ít"],["rate, rating, ratings","rate, underrate","overrated, underrated","","Tỷ giá"],["Reaction reactor, reactant","React overreact","reactionary","","phản ứng"],["read, reader, readership, reading","read","(Un)readable","","Đọc"],["readiness","","ready","readily","Sẵn sàng"],["realism, realist, (un)reality","","(un) real, (un)realistic","real, really, realistically","thực tế"],["realization","realize","realisable","","nhận thức"],["reason reasoning, reasonableness","reason","(un) reasonable reasoned","(un) reasonably","lý do"],["Reception receipts, receiver, reception, receipt","receive","receptive, reciprocal, received","reciprocally","nhận"],["recognition","recognize","(un) recognizable recognized","recognizably","nhận biết"],["record, recorder, recording","record","(Un)recorded","","Ghi âm"],["recovery","recover","","","hồi phục"],["reduction","reduce","","","giảm xuống"],["referee, reference, referral","refer, referee","","","Tham khảo"],["refusal","refuse","","","từ chối"],["relation","relate","relative","relatively","liên quan"],["relationship","","","","họ hàng"],["religion","","religious","","tôn giáo"],["reliance","rely","reliable","reliably","lệ thuộc"],["regret","regret","regrettable, regretful","regrettably, regretfully","Hối tiếc"],["regular, (ir)regularity","regulate","(Ir)regular","(Ir)regularly","Thường xuyên"],["relation, relations, relationship, relative","relate","(un)related, relative","relatively","Quan hệ"],["relaxation","relax","relaxed, relaxing","","thư giãn"],["reliability, reliance religion","rely","(un)reliable, reliant (Ir)religious","reliably religiously","Tin cậy"],["the remainder, remains","remain","remaining","","còn lại"],["remark","remark","Unremarkable","remarkably","Nhận xét"],["removal","remove","","","di dời"],["(Dis)repair","repair","irreparable","irreparably","Sửa chữa"],["repeat, repetition","repeat","repeated, repetitive/repetitiou s","repeatedly, repetitively","Lặp lại"],["report, reporter","report","(Un)reported","reportedly","lặp lại"],["representation, representative","represent","(Un)representative","","Tặng quà"],["reputation, disrepute","","(Dis)reputable, reputed","reputedly, reputably","Danh tiếng"],["research","research","","","nghiên cứu"],["(Dis)respect, respectability, respecter, respects","","respectable, respected, (dis)respectful, respective","(Dis)respectfully respectably","Tôn trọng"],["Response respondent, responsiveness","respond","(Un)responsive","responsively","phúc đáp"],["(ir)responsibility (Un)rest, restlessness","rest","(ir)responsible restless, rested, restful","(Ir)responsibly restlessly","trách nhiệm"],["restriction","restrict","restrictive","restrictively","hạn chế"],["Retirement retiree","retire","retired","","Nghỉ hưu"],["reward","reward","unrewarding","","Thưởng"],["richness","enrich","rich","richly","làm giàu"],["enrichment, riches, the rich","","","","giàu có"],["ride, rider, riding","ride, override","overriding, rideless","","Đạp xe"],["right, rightness, rights, righteousness rightist","right","right, righteous, rightful, rightist","right, rightly, rightfully","Đúng"],["roll, roller","(Un)roll","","","Cuộn tròn"],["romance, romantic, romanticism","romance Romanticize","(Un)romantic, romanticized","romantically","Lãng mạn"],["rough, roughage, roughness","rough, roughen","rough","rough, roughly","Gồ ghề"],["round, rounders, roundness","round","round, rounded","round, roundly","Tròn"],["rotation","rotate","rotatory","","luân chuyển"],["royal, royalist, royalty","","royal, royalist","royally","Hồng gia"],["rudeness","","rude","rudely","Thô lỗ"],["rule, ruler, ruling, unruliness","rule, overrule","ruling, (un)ruly","","Quy tắc"],["(re)run, runner, running, rundown","run, outrun, overrun","running, runny","","Chạy"],["sadness","sadden","sad","sadly","làm buồn"],["safeguard","safeguard","","","che chở"],["(un) safety","","(un) safe","(un) safely","an tồn"],["sale(s)","sell","","","bán"],["salt","","salty","","muối"],["sand","","sandy","","cát"],["(dis)satisfaction","satisfy","(un) satisfactory","(un)","thỏa mãn"],["","","(un) satisfying","satisfactorily","sự thỏa mãn"],["","","(Dis)satisfied (un) satisfied","","hài lòng"],["saving","save","","","để dành"],["scare","scare","scared, scary","","cứu sống"],["school, pre-school, schooling","school","pre-school, scholastic","scholastically","Trường học"],["science, scientist","","(un)scientific","scientifically","khoa học"],["score, scorer","score, outscore, underscore","scoreless","","Điểm số"],["Search research, researcher","Search research","searching, searchable","searchingly","tìm kiếm"],["seat, seating","seat, unseat","seated","","Chỗ ngồi"],["Secret secrecy, secretiveness","","Secret secretive","secretly, secretively","bí mật"],["sight","see","","","nhìn, xem"],["selection","select","","","lựa chọn"],["self, selfishness","","selfish","selfishly","ích kỷ"],["Sense sense, nonsense, sensibility, sensitivity","","sensible","sensibly","giác quan"],["shame","shame","shameful","shamefully","xấu hổ"],["","","shameless","shamelessly","hổ thẹn"],["","","(un)ashamed","","sự hổ thẹn"],["shake, shakiness, shaker","shake","shaky","shakily","Lắc"],["shape, shapeliness, shapelessness","","","","Hình dáng"],["sharpener, sharpness","sharpen","sharp","sharp, sharply, sharpish","Sắc"],["Shock shocker","shock","shocked, shocking","shockingly","bị sốc"],["","","shockable","","cú sốc"],["shop, shopper, shopping","shop","","","Cửa hiệu"],["shortage short","shorten","Short shortish","shortly = soon","rút gọn"],["shortage, shortness, shorts","","","short","ngắn gọn"],["shyness","shy","shy","shyly","Xấu hổ"],["Sickness sick","sicken","Sick sickening, sickly","sickeningly","ốm, bệnh"],["sight, insight, oversight, sighting signing","sight","sighted, unsightly","","Cảnh"],["Signature sign, signal, signatory, signature","Sign signal","(un)signed","","ký tên"],["(in)significance, signification","signify","significant","significantly","đầy ý nghĩa"],["Silence silencer","silence","silent","silently","im lặng"],["similarity","","(dis)similar","similarly","tương tự"],["simplicity, simplification","simplify","simple, simplistic","simply","Giản dị"],["song, singer","sing","(Un)sung","","hát, bài hát"],["single, singles","single","single, singular","singly","Độc thân"],["","sit","","","chỗ ngồi"],["skill","","skillful","skillfully","kỹ năng"],["sleep, sleepness","sleep","sleepy, asleep","sleepily","ngủ, ngủ mê"],["sleepiness, sleeplessness","","sleepless sleeping","","giấc ngủ"],["slight","slight","slight, slighted","slightly","Nhẹ, hơi 1 chút"],["slip, slipper","slip","slippery","","Trượt"],["smoke, smoker, non-smoker, smoking","smoke","smoked, smoking, non-smoking, smoky, smokeless","","Hút thuốc"],["smoothness, smoothie","smooth","smooth","smoothly","Trơn"],["snow","snow","snowy","","tuyết"],["society society, sociologist, sociology, socialism, socialist, socialite","socialize","(un)sociable, anti-social, (un)social, sociological","socially","xã hội"],["softness, softy, softener","soften","soft","softly","Mềm"],["solid solidarity, solidity, solids","solidify","solid","","làm cứng"],["Solution solvent, solubility, solvency","solve","(, in)soluble, (un)solved, solvent, solve solvable","","giải quyết"],["south, southerner","","south, southerly, southern, southbound, southward, southernmost","","Phía nam"],["Specialist special","specialize","Special specialized","specially","chuyên môn hóa, đặc"],["specialist, speciality/US specialty, specialization, specialism","","","especially","biệt"],["speech, speaker","speak","unspeakable, speechless, outspoken unspoken","unspeakably","nói"],["speed, speeding, speediness","speed","speedy","speedily","Tốc độ"],["spelling, speller","spell, misspell","","","Đánh vần"],["spirit","","spiritual","","tinh thần"],["spoils sport","sport","(un) spoiled (un)spoilt sporty, (un)sporting","","hỏng"],["spot","spot","spotted, spotless, spotty","spotlessly","Đốm"],["stand, standing, standoff, standstill","stand, withstand","standing, outstanding","outstandingly","Đứng"],["statement (under)statement","State overstate","understated","","phát biểu"],["steam, steamer","steam","steamy, steaming","","Hơi nước"],["steepness","steep","steepen","steeply","Dốc"],["sticker, stickiness","stick","sticky, (un)stuck","","Dính"],["stiffness","stiffen","stiff","stiff, stiffly","Cứng"],["stone","","stoned, stony","","Đá"],["stop, stoppage, stopper","stop","non-stop","","Dừng lại"],["storm","","stormy","","cơn bão"],["strenghth","strenghthen","strong","strongly","mạnh mẽ"],["stress, distress","stress","stressed, stressful, distressing","distressingly","Aùp lực"],["strike, striker","strike","striking, strikebound","strikingly","Đình công"],["structure, restructuring, structuralism structuralist","structure, restructure","structural, structuralist","structurally","Cấu trúc"],["student, study, studies, studiousness","study","studious, studied","studiously","Học sinh"],["stupidity","","stupid","stupidly","Ngu xuẩn"],["style, stylist, stylishness","style","stylish, stylistic","stylishly, stylistically","Kiểu"],["substance","substantiate","(In)substantial, substantive","substantially","Phụ"],["Success succession, successor","succeed","(un) successful successive","(un) successfully","thành công"],["suddenness","suffer","sudden","suddenly","Bất ngờ"],["sufferer, suffering, sufferance","","(un)sufferable","(In)sufferably","Chịu đựng"],["suggestion","suggest","suggestive, suggestible","suggestively","đề nghị"],["(Mid)summer","","summery","","Mùa hè"],["supply supplier, supplies","supply","","","cung cấp"],["Support supporter, supportiveness","support","supportive, supporting","supportively","ủng hộ"],["supposition","suppose, presuppose","supposed","supposedly","Giả thiết"],["surface","(re)surface","surface","","Bề mặt"],["surgery","","surgical","surgically","Phẫu thuật"],["surprise","surprise","surprised","surprisingly","làm cho (ai) ngạc"],["","","surprising","","nhiên"],["surroundings, surrounds","surround","surrounding","","Bao quanh"],["survival, survivor","survive","surviving, survivable","","Cứu sống"],["suspicion, suspect","suspect","suspect, suspected, unsuspecting suspicious","","nghi ngờ"],["swearing","swear","sworn","","Thề"],["sweet, sweetener, sweetness, sweety","sweeten","sweet","sweetly","Ngọt"],["swim, swimmer, swimming","swim","swimming","swimmingly","Bơi"],["symbol, symbolism, symbolist","","symbolic, symbolist","","Tượng trưng"],["Sympathy sympathizer, sympathies","sympathize","sympathetic","sympathetically","thông cảm"],["system, systematization","systematize","systematic","systematically","Hệ thống"],["takings, undertaking, taker","take, overtake, undertake","taken","","Nhận"],["talk, talks","talk","talkative","","Nói"],["talent","","talented","","tài năng"],["taste, distaste, taster","taste","tasteful, distasteful, tasteless, tasty","(Dis)tastefully","Nếm"],["tax, taxation","tax","taxable, taxing","","Thuế"],["teaching, teacher teachings","teach","taught","","dạy học"],["tear, tearfulness","","tearful","tearfully","Nước mắt"],["technician","","technical","technically","kỹ thuật"],["technique technicalities technique","","","","kỹ thuật viên"],["technology, technologist","","technological","technologically","công nghệ"],["tendency","tend","tendentious","","có khuynh hướng"],["test","test","","","kiểm tra"],["thought","think","thoughtful","thoughtfully","suy nghĩ"],["","","thoughtless","thoughtlessly","ý nghĩ"],["thanks, thankfulness","thank","thankful, thankless","thankfully","Cảm ơn"],["thirst","","thirsty","thirstily","khát"],["thought, thoughtfulness, thoughtlessness","","thoughtful, thoughtless","thoughtfully","Nghĩ"],["threat","threaten","threatening","threateningly","đe dọa"],["tie","(Un)tie tighten","tight","tight, tightly tiresomely","Chật"],["tiredness","tire","tired, tiring","","làm cho mệt"],["title, subtitles, surtitle, titles","entitle","titled","","Đầu đề"],["tolerance","tolerate","tolerable, tolerant","tolerably","khoan dung"],["top, topping","top","top, topless, topmost","","Đỉnh"],["total","","total","totally","tổng cộng"],["touch","touch","(un)touched, touching, touchy","touchingly, touchily","Đụng chạm"],["trade, trader, trading","trade","","","Buôn bán"],["tradition, traditionalist, traditionalism","","traditional","traditionally","Truyền thống"],["trainee, trainer, training, retraining","train","untrained","","Rèn luyện"],["transformation","transform","","","thay đổi"],["translation","translate","","","phiên dịch"],["translator","","","","dịch sang"],["transmission","transmit","transmissible","","truyền tải"],["transport","transport","","","vận chuyển"],["transportation transporter","","","","chuyên chở"],["Treatment treat, mistreatment, maltreatment","Treat treat, mistreat, maltreat","(un) treatable untreated","","đối xử, xử trí"],["tree","","treeless","","cây"],["trick, trickery","trick","tricky","","Kỹ xảo"],["tropic","","tropical","","nhiệt đới"],["trouble","trouble","Troublesome troubling","troublingly","làm phiền"],["Tour;chuyến du lịch Tourist ;khách du lịch","","","","Du lịch"],["trust, distrust, mistrust, trustee trusteeship","trust, distrust, mistrust, entrust","trusting, trustworthy","trustfully","Tin cậy"],["truth","","true, truthful","truly, truthfully","sự thật"],["type, typing, typist","typify","Typical","typically","Đánh máy"],["Understanting misunderstanding","Understant misunderstand","Understanable Understanding misunderstood","understandably","hiểu"],["","upset","upset, upsetting","","Buồn"],["Urgency urgency, urge, urging","urge","Urgent","urgently","khẩn cấp"],["use, uselessness","Use","useful, useless","usefully","sử dụng"],["usage, usefulness user disuse, misuse","misuse, reuse","reusable, , disused, (un)used","uselessly","có ích, vô ích"],["","","(un) usual","usually","thườngthường"],["value, valuation","Value","(in)valuable","","định giá"],["valuables, value","devalue","valueless","","đánh giá"],["values, valuer","evaluate","undervalued","","giá trị"],["vapour","vaporize","vaporous","","bốc hơi"],["vegetable, vegetarian","","vegetarian","","Rau"],["variable, variance, variant, variety","vary","variable, varied, various","invariably, variously","Đa dạng"],["view, overview, preview, review, viewer","view, preview, review","","","Phong cảnh"],["violence","violate","violent, non-violent","violently","Bạo lực"],["visit, visitor, visitation","visit, revisit","","","Chuyến tham quan"],["vote, voter, voting","vote","","","Uûng hộ"],["want, wants","want","wanted, unwanted","","Muốn"],["war, warfare, warrior","","postwar, warring, warlike","","Chiến tranh"],["warmth","warm","warm","warmly","ấm ấp, sưởi"],["wash, washer, washing, washout","wash","(un)washed, awash","","Giặt"],["Waste wastage, waster","waste","Wasteful waste","wastefully","lãng phí"],["watch watchfulness","watch","watchful","watchfully","trông coi"],["way, subway","","wayward","midway","Đường, lối"],["Weakness weakling","weaken","weak","weakly","làm yếu"],["wear, underwear","wear","wearing, worn, wearable","","Mặc"],["week, midweek","","weekly, midweek","weekly, midweek","Tuần"],["weight","Weigh","Weightless","weightlessly","cân nặng"],["weightlessness weights, weighting","weigh, outweigh","overweight, underweight, weighted weighty, weightless","","trọng lượng"],["west, western, westerner, westernization","westernize","westerly, western, westernized","west, westward(s)","Phương tây"],["white, whiteness, whitening, whites","whiten","white, whitish","","Tẩy trắng"],["whole","","whole, wholesome, unwholesome","wholly","Cả"],["width","widen","wide","widely","mở rộng"],["willingness, unwillingness","","willing, unwilling","willingly, unwillingly","Mong muốn"],["win, winner, winnings","win","winning","","Chiến thắng"],["wind","","windy","","gió"],["wire, wireless, wiring","wire","wiry","","Dây"],["wisdom","","wise","wisely","thông minh"],["women woman, womanhood","womanize","womanly","","phụ nữ"],["wonder","wonder","wonderful","wonderfully","tuyệt vời"],["wood","","wooden","","gỗ"],["wool, woollens, woolliness","","woollen/US woolen, woolly/US wooly","","Bằng gỗ"],["word, wording","word, reword","wordy, worded, wordless","","Từ"],["work, worker workaholic, worker, workings workout","word, reword","Working workable, unworkable, overworked","","làm việc"],["world underworld","","worldly","","thế giới"],["Worry worrier","worry","worried, worrying","worriedly","lo lắng"],["","","","worryingly","lo âu"],["worth","","worth, worthless","","giá trị"],["year","","yearly = annual","","năm"],["youth","","young, youthful","youthfully","thanh niên"]];
+
+// =====================================================================================
 // học từ mới: flashcard + bài luyện từ mới
 // =====================================================================================
-var FL_FILTERS = [["all", "Tất cả"], ["new", "Chưa học"], ["again", "Đánh dấu học lại"], ["wrong", "Hay sai"], ["known", "Đã thuộc"], ["seen", "Đã học"]];
+var FL_FILTERS = [["all", "Tất cả"], ["due", "Đến hạn ôn"], ["new", "Chưa học"], ["again", "Đánh dấu học lại"], ["wrong", "Hay sai"], ["known", "Đã thuộc"], ["seen", "Đã học"]];
 function flOf(id) { return (S.ud.flash && S.ud.flash[id]) || null; }
 function flSet(id, patch) { var f = Object.assign({ seen: 0, known: false, again: false, right: 0, wrong: 0 }, flOf(id) || {}, patch, { ts: Date.now() }); S.ud.flash[id] = f; Sync.touch(); return f; }
 function wordPass(w, f) {
   var x = flOf(w.id);
+  if (f === "due") return srsIsDue(x);
   if (f === "new") return !x || !x.seen;
   if (f === "again") return x && x.again;
   if (f === "wrong") return x && x.wrong > 0 && x.wrong >= x.right;
@@ -4408,11 +4768,12 @@ VIEWS.flash = {
     return '<div class="card"><button class="backlink" data-act="goHome">' + icon("back", "sm") + " Về trang chủ</button>" +
       '<h2 style="margin:10px 0 4px;">Học từ mới</h2><p class="muted small">Ngân hàng ' + tot + " từ/cụm từ chuyên ngành thường gặp trong đề thi CPA (kế toán, kiểm toán, thuế, tài chính, quản trị…), mỗi thẻ gồm từ, phiên âm, nghĩa tiếng Việt và câu ví dụ.</p>" +
       '<div class="statgrid" style="margin:10px 0;">' + tile(tot, "Tổng số từ") + tile(known, "Đã thuộc") + tile(again, "Đánh dấu học lại") + tile(pool.length, "Từ trong lựa chọn hiện tại") + "</div>" +
-      '<h4 style="margin:6px 0;">Chọn chủ đề (bỏ trống = tất cả)</h4><div class="chips">' + topics + "</div>" +
+      '<h4 style="margin:6px 0;">Chọn chủ đề (bỏ trống = tất cả)</h4><div class="chips">' + topics + "</div>" + srsPanelHtml() +
       '<h4 style="margin:12px 0 6px;">Lọc theo tiến độ</h4><div class="chips">' + FL_FILTERS.map(function (x) { return '<button class="chip' + (f === x[0] ? " on" : "") + '" data-act="flFilter" data-f="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
       '<div class="fl-modes"><div class="fl-modes-h">Chọn cách học <span class="small muted">(áp dụng cho ' + pool.length + " từ đang lọc ở trên)</span></div><div class=\"fl-modes-g\">" +
       flMode("flStart", "cards", "Học từ mới", "Học bằng thẻ: mặt trước là từ, bấm vào thẻ để lật xem nghĩa tiếng Việt và ví dụ.", pool.length ? "" : "Chưa có từ nào trong lựa chọn") +
       flMode("flQuiz", "check", "Luyện tập từ mới", "Làm bài trắc nghiệm và điền từ để kiểm tra mức độ ghi nhớ.", pool.length >= 4 ? "" : "Cần ít nhất 4 từ") +
+      flMode("flSpell", "edit", "Luyện viết từ", "Xem nghĩa và câu ví dụ rồi gõ lại từ tiếng Anh. Có gợi ý chữ cái đầu, viết sai sẽ được luyện lại ngay trong buổi.", pool.length ? "" : "Chưa có từ nào trong lựa chọn") +
       flMode("flList", "list", "Danh sách tất cả các từ mới", S.flShowList ? "Đang hiển thị danh sách bên dưới. Bấm để ẩn." : "Xem toàn bộ từ, phiên âm, nghĩa và tiến độ học.", "", S.flShowList) +
       "</div></div></div>" +
       (S.flShowList ? flashListHtml(pool) : "");
@@ -4424,7 +4785,7 @@ function flMode(act, ic, t, d, disabledWhy, on) {
 }
 function flashListHtml(pool) {
   return '<div class="card" id="flListBox"><h3 style="margin:0 0 10px;">Danh sách tất cả các từ mới <span class="small muted">(' + pool.length + ' từ)</span></h3><div class="tablewrap"><table><thead><tr><th>Từ</th><th>Phiên âm</th><th>Nghĩa</th><th>Chủ đề</th><th></th></tr></thead><tbody>' +
-    pool.slice(0, 400).map(function (w) { var x = flOf(w.id) || {}; return "<tr><td><b>" + esc(w.word) + "</b> <span class=\"small muted\">" + esc(w.pos || "") + "</span></td><td class=\"small\">" + esc(w.ipa || "") + "</td><td>" + esc(w.meaning_vi) + '</td><td class="small muted">' + esc(w.topic) + "</td><td>" + (x.known ? '<span class="pill success">Đã thuộc</span>' : x.again ? '<span class="pill warn">Học lại</span>' : "") + "</td></tr>"; }).join("") +
+    pool.slice(0, 400).map(function (w) { var x = flOf(w.id) || {}; return "<tr><td><b>" + esc(w.word) + "</b> <span class=\"small muted\">" + esc(w.pos || "") + "</span></td><td class=\"small\">" + esc(w.ipa || "") + "</td><td>" + esc(w.meaning_vi) + '</td><td class="small muted">' + esc(w.topic) + "</td><td>" + (x.known ? '<span class="pill success">Đã thuộc</span>' : x.again ? '<span class="pill warn">Học lại</span>' : "") + ' <span class="small muted nowrap">' + SRS_BOX_LABEL[srsBox(flOf(w.id))] + "</span></td></tr>"; }).join("") +
     "</tbody></table></div>" + (pool.length > 400 ? '<p class="small muted">Hiển thị 400 từ đầu tiên.</p>' : "") + "</div>";
 }
 ACT.flTopic = function (t) { var k = t.getAttribute("data-t"); S.flTopics[k] = !S.flTopics[k]; render(); };
@@ -4437,7 +4798,7 @@ ACT.flStart = function () {
 };
 function flashCardView() {
   var fl = S.fl, w = WORD[fl.cards[fl.idx]], x = flOf(w.id) || {};
-  return '<div class="card"><div class="row between"><button class="backlink" data-act="flExit">' + icon("back", "sm") + ' Xong</button><span class="small muted">Thẻ ' + (fl.idx + 1) + "/" + fl.cards.length + " · " + esc(w.topic) + "</span></div>" +
+  return '<div class="card"><div class="row between"><button class="backlink" data-act="flExit">' + icon("back", "sm") + ' Xong</button><span class="small muted">' + (fl.srs ? "Ôn theo lịch · " : "") + "Thẻ " + (fl.idx + 1) + "/" + fl.cards.length + " · " + esc(w.topic) + ' · <span class="pill">' + SRS_BOX_LABEL[srsBox(x)] + "</span></span></div>" +
     '<div class="progressbar" style="margin:10px 0 14px;"><div style="width:' + pct(fl.idx + 1, fl.cards.length) + '%"></div></div>' +
     '<div class="flash' + (fl.flipped ? " flipped" : "") + '" data-act="flFlip"><div class="inner">' +
     '<div class="face front"><div class="word">' + esc(w.word) + '</div><div class="ipa">' + esc(w.pos ? "(" + w.pos + ") " : "") + esc(w.ipa || "") + '</div><div class="fl-hint">' + icon("redo", "sm") + ' Click vào chỗ bất kỳ trên thẻ để lật mặt sau học nghĩa tiếng Việt</div></div>' +
@@ -4455,8 +4816,9 @@ function flashKeys() {
 ACT.flFlip = function () { var fl = S.fl; fl.flipped = !fl.flipped; var c = document.querySelector(".flash"); if (c) c.classList.toggle("flipped", fl.flipped); var id = fl.cards[fl.idx]; flSet(id, { seen: ((flOf(id) || {}).seen || 0) + (fl.flipped ? 1 : 0) }); };
 ACT.flNext = function () { var fl = S.fl; if (fl.idx < fl.cards.length - 1) { fl.idx++; fl.flipped = false; render(); } else ACT.flExit(); };
 ACT.flPrev = function () { var fl = S.fl; if (fl.idx > 0) { fl.idx--; fl.flipped = false; render(); } };
-ACT.flKnown = function () { var id = S.fl.cards[S.fl.idx]; flSet(id, { known: true, again: false, seen: Math.max(1, (flOf(id) || {}).seen || 0) }); ACT.flNext(); };
-ACT.flAgain = function () { var id = S.fl.cards[S.fl.idx]; flSet(id, { again: true, known: false, seen: Math.max(1, (flOf(id) || {}).seen || 0) }); ACT.flNext(); };
+// 07/12/2026: "Đã thuộc"/"Chưa nhớ" đồng thời cập nhật lịch ôn (09b_srs.js)
+ACT.flKnown = function () { var id = S.fl.cards[S.fl.idx]; srsGrade(id, true); flSet(id, { known: true, again: false }); ACT.flNext(); };
+ACT.flAgain = function () { var id = S.fl.cards[S.fl.idx]; srsGrade(id, false); srsRequeue(id); ACT.flNext(); };
 ACT.flExit = function () { S.fl = null; toast("Đã lưu tiến độ học từ"); render(); };
 // ---- đọc phát âm (07/12/2026): chọn đúng giọng tiếng Anh có trên máy, chờ danh sách giọng tải xong (điện thoại tải chậm),
 // không bấm "huỷ" trước khi đọc nếu không cần (Chrome hay bỏ câu đọc ngay sau lệnh huỷ). Không đọc được -> hộp thoại hướng dẫn
@@ -4605,7 +4967,7 @@ VIEWS.flashquiz = {
 };
 function fqRecord(ok) {
   var fq = S.fq, q = fq.qs[fq.idx]; fq.ok[fq.idx] = ok;
-  if (!q.w.custom) { var x = flOf(q.wid) || {}; flSet(q.wid, ok ? { right: (x.right || 0) + 1, seen: Math.max(1, x.seen || 0) } : { wrong: (x.wrong || 0) + 1, again: true, seen: Math.max(1, x.seen || 0) }); }
+  if (!q.w.custom) srsGrade(q.wid, ok);   // 07/12/2026: cập nhật lịch ôn theo kết quả
   render();
 }
 ACT.fqPick = function (t) { var fq = S.fq, q = fq.qs[fq.idx]; if (fq.ans[fq.idx] != null) return; var o = q.options[+t.getAttribute("data-i")]; fq.ans[fq.idx] = o; fqRecord(o === q.answer); };
@@ -4629,7 +4991,7 @@ function vocabReviewHtml(h) {
   var f = S.params.filter || "all", n = h.items.length, c = h.items.filter(function (x) { return x.ok; }).length;
   var rows = h.items.map(function (x, i) {
     if (f === "wrong" && x.ok) return "";
-    var q = x.type === "fill" ? "Điền từ còn thiếu (gợi ý nghĩa: " + esc(x.meaning) + ")" : x.type === "m2v" ? "Chọn nghĩa đúng của từ <b>" + esc(x.word) + "</b>" : "Chọn từ tiếng Anh đúng với nghĩa <b>" + esc(x.meaning) + "</b>";
+    var q = x.type === "spell" ? "Viết từ tiếng Anh có nghĩa: <b>" + esc(x.meaning) + "</b>" : x.type === "fill" ? "Điền từ còn thiếu (gợi ý nghĩa: " + esc(x.meaning) + ")" : x.type === "m2v" ? "Chọn nghĩa đúng của từ <b>" + esc(x.word) + "</b>" : "Chọn từ tiếng Anh đúng với nghĩa <b>" + esc(x.meaning) + "</b>";
     var opts = x.options ? '<div class="options">' + x.options.map(function (o, k) { return '<div class="opt' + (o === x.answer ? " correct" : o === x.ans ? " wrong" : "") + '"><span class="lab">' + "ABCD"[k] + "</span><span>" + esc(o) + "</span></div>"; }).join("") + "</div>"
       : '<div class="yours"><b>Bạn điền:</b> ' + (x.ans ? esc(x.ans) : "(bỏ trống)") + "</div>";
     return '<div class="card"><div class="small muted">Câu ' + (i + 1) + '</div><div class="qtext">' + q + "</div>" + opts +
@@ -4643,6 +5005,253 @@ function vocabReviewHtml(h) {
 }
 ACT.fqMark = function () { var q = S.fq.qs[S.fq.idx]; flSet(q.wid, { again: true, known: false }); toast("Đã đánh dấu học lại từ này"); };
 ACT.fqRetryWrong = function () { var fq = S.fq; startFlashQuiz(fq.qs.filter(function (q, i) { return !fq.ok[i]; }).map(function (q) { return q.w; }), "Luyện lại từ sai"); };
+
+// =====================================================================================
+// 07/12/2026: ôn từ vựng theo lịch (6 hộp, kiểu Leitner) + Luyện viết từ + "Việc nên làm tiếp" trên trang chủ
+// Dữ liệu lưu thêm trong S.ud.flash[id]: b = hộp (0 = chưa học, 1..5), due = thời điểm đến hạn ôn (ms).
+// Tài khoản cũ chưa có b/due: suy ra từ known/seen/ts (không mất tiến độ cũ).
+// =====================================================================================
+var SRS_DAYS = [0, 1, 3, 7, 16, 35];                 // đúng -> lên hộp, lần ôn sau cách bao nhiêu ngày
+var SRS_BOX_LABEL = ["Mới", "Hộp 1", "Hộp 2", "Hộp 3", "Hộp 4", "Thuộc lâu"];
+var SRS_RETRY_MS = 10 * 60 * 1000;                     // sai -> gặp lại sau 10 phút
+var SRS_SESSION = 20;                                   // số thẻ mỗi lượt ôn
+function srsBox(x) { if (!x) return 0; if (typeof x.b === "number") return x.b; if (x.known) return 3; if (x.seen || x.right || x.wrong) return 1; return 0; }
+function srsDue(x) {
+  if (!x) return 0; if (typeof x.due === "number") return x.due;
+  var b = srsBox(x); if (!b || x.again) return 0;
+  return (x.ts || 0) + SRS_DAYS[b] * 864e5;
+}
+function srsTodayEnd() { var d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); }
+function srsIsDue(x) { return srsBox(x) > 0 && srsDue(x) <= srsTodayEnd(); }
+// ghi kết quả 1 lần ôn. opt.hint: có dùng gợi ý -> đúng cũng không lên hộp
+function srsGrade(id, ok, opt) {
+  opt = opt || {};
+  var x = flOf(id) || {}, b = srsBox(x), now = Date.now(), seen = Math.max(1, x.seen || 0), patch;
+  if (ok) {
+    var adv = !opt.hint && (!b || srsDue(x) <= srsTodayEnd());   // học trước hạn thì giữ nguyên hộp
+    var nb = adv ? Math.min(5, b + 1) : Math.max(1, b);
+    patch = { b: nb, due: adv || typeof x.due !== "number" ? now + SRS_DAYS[nb] * 864e5 : x.due, right: (x.right || 0) + 1, seen: seen };
+    if (nb >= 3) { patch.known = true; patch.again = false; }
+  } else {
+    patch = { b: 1, due: now + SRS_RETRY_MS, wrong: (x.wrong || 0) + 1, again: true, known: false, seen: seen };
+  }
+  return flSet(id, patch);
+}
+function srsWords() {   // theo chủ đề đang chọn ở trang Học từ mới (không chọn = tất cả)
+  var sel = S.flTopics || {}, anyT = Object.keys(sel).some(function (k) { return sel[k]; });
+  return (VOCAB.words || []).filter(function (w) { return !anyT || sel[w.topic]; });
+}
+function srsStats(words) {
+  var r = { due: 0, fresh: 0, boxes: [0, 0, 0, 0, 0, 0], next: 0 };
+  (words || []).forEach(function (w) {
+    var x = flOf(w.id), b = srsBox(x); r.boxes[b]++;
+    if (!b) r.fresh++; else if (srsIsDue(x)) r.due++; else { var d = srsDue(x); if (!r.next || d < r.next) r.next = d; }
+  });
+  return r;
+}
+// danh sách thẻ cho 1 lượt ôn: thẻ đến hạn (đến hạn sớm nhất trước), sau đó bù bằng từ chưa học
+function srsQueue(words, n) {
+  n = n || SRS_SESSION;
+  var due = words.filter(function (w) { return srsIsDue(flOf(w.id)); }).sort(function (a, b) { return srsDue(flOf(a.id)) - srsDue(flOf(b.id)); });
+  var fresh = words.filter(function (w) { return !srsBox(flOf(w.id)); });
+  return due.slice(0, n).concat(fresh.slice(0, Math.max(0, n - due.length)));
+}
+function srsWhen(ts) {
+  var days = Math.ceil((ts - Date.now()) / 864e5);
+  return days <= 1 ? "ngày mai" : days + " ngày nữa";
+}
+function srsPanelHtml() {
+  var st = srsStats(srsWords()), max = Math.max.apply(null, st.boxes.concat([1]));
+  var cols = st.boxes.map(function (v, i) {
+    return '<div class="srs-col"><div class="srs-n">' + v + '</div><div class="srs-bar"><div style="height:' + (v ? Math.max(8, Math.round(Math.sqrt(v / max) * 100)) : 0) + '%"></div></div><div class="srs-l">' + SRS_BOX_LABEL[i] + "</div></div>";
+  }).join("");
+  var can = st.due + st.fresh > 0;
+  return '<div class="srs-panel"><div class="srs-head"><div><div class="srs-t">' + icon("clock", "sm") + " Ôn tập theo lịch</div>" +
+    '<div class="srs-sub">' + (st.due ? "<b>" + st.due + "</b> thẻ đến hạn ôn hôm nay" : "Không có thẻ nào đến hạn hôm nay") + " · <b>" + st.fresh + "</b> từ chưa học" +
+    (!st.due && st.next ? " · lần ôn tiếp theo: " + srsWhen(st.next) : "") + "</div></div>" +
+    '<div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn" data-act="srsStart"' + (can ? "" : " disabled") + ">" + icon("cards", "sm") + " Ôn bằng thẻ</button>" +
+    '<button class="btn secondary" data-act="srsSpell"' + (can ? "" : " disabled") + ">" + icon("edit", "sm") + " Ôn bằng viết từ</button></div></div>" +
+    '<div class="srs-boxes">' + cols + "</div>" +
+    '<div class="small muted">Mỗi lượt ' + SRS_SESSION + " thẻ, ưu tiên thẻ đến hạn rồi tới từ mới. Nhớ đúng: thẻ lên hộp cao hơn và lâu hơn mới gặp lại (1, 3, 7, 16, 35 ngày). Chưa nhớ: thẻ về Hộp 1 và quay lại sau 10 phút.</div></div>";
+}
+ACT.srsStart = function () {
+  var q = srsQueue(srsWords());
+  if (!q.length) return toast("Bạn đã ôn hết thẻ đến hạn hôm nay");
+  S.flTopics = S.flTopics || {};
+  S.fl = { active: true, srs: true, cards: q.map(function (w) { return w.id; }), idx: 0, flipped: false, again: {} };
+  logEvent("mo_chuc_nang", "on_tu_theo_lich"); go("flash");
+};
+ACT.srsSpell = function () {
+  var q = srsQueue(srsWords());
+  if (!q.length) return toast("Bạn đã ôn hết thẻ đến hạn hôm nay");
+  startSpell(q, "Ôn từ theo lịch - viết từ");
+};
+// trong lượt ôn theo lịch: thẻ "chưa nhớ" quay lại sau vài thẻ (1 lần)
+function srsRequeue(id) {
+  var fl = S.fl; if (!fl || !fl.srs || fl.again[id]) return;
+  fl.again[id] = 1; fl.cards.splice(Math.min(fl.cards.length, fl.idx + 4), 0, id);
+}
+
+// ---- Luyện viết từ --------------------------------------------------------------------------
+var SP_US = [[/isation/g, "ization"], [/isabl/g, "izabl"], [/labour/g, "labor"], [/judgement/g, "judgment"], [/instalment/g, "installment"], [/ageing/g, "aging"],
+  [/centre/g, "center"], [/licence/g, "license"], [/scepticism/g, "skepticism"], [/catalogue/g, "catalog"], [/organisational/g, "organizational"]];
+function spNorm(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019`]/g, "'")
+    .replace(/[-\u2010-\u2013]/g, " ").replace(/[^a-z0-9' /]/g, " ").replace(/\s+/g, " ").trim();
+}
+function spMain(w) { return String(w.word || "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim() || w.word; }
+// các cách viết được chấp nhận: từ chính, cả cụm có viết tắt, viết tắt trong ngoặc (CPA, IFRS...), cách viết Anh-Mỹ
+function spAnswers(w) {
+  var main = spMain(w), out = [main, w.word], m = /\(([^)]+)\)/.exec(w.word || "");
+  if (m && /[A-Z]/.test(m[1])) out.push(m[1]);
+  out.slice().forEach(function (a) { var u = a.toLowerCase(); SP_US.forEach(function (r) { u = u.replace(r[0], r[1]); }); out.push(u); });
+  var seen = {}; return out.map(spNorm).filter(function (a) { if (!a || seen[a]) return false; seen[a] = 1; return true; });
+}
+// gợi ý: chữ cái đầu mỗi từ, các chữ còn lại thành dấu chấm; mỗi lần bấm Gợi ý mở thêm 1 chữ mỗi từ
+function spMask(word, extra) {
+  return word.split(/(\s+)/).map(function (tok) {
+    if (/^\s+$/.test(tok)) return " ";
+    var k = 0;
+    return tok.split("").map(function (ch) { if (!/[A-Za-z0-9]/.test(ch)) return ch; k++; return k <= 1 + (extra || 0) ? ch : "·"; }).join("");
+  }).join("");
+}
+function spBlankRe(word) {
+  var esc2 = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[\s-]+/g, "[\\s-]+");
+  return new RegExp("\\b" + esc2 + "(s|es|d|ed|ing)?\\b", "gi");   // chỉ che đúng từ (kể cả dạng số nhiều/chia động từ)
+}
+function startSpell(words, title) {
+  words = (words || []).filter(function (w) { return w && w.word && w.meaning_vi; });
+  if (!words.length) return toast("Chưa có từ nào để luyện");
+  S.sp = { title: title, cards: words.map(function (w) { return w.id; }), idx: 0, ans: {}, ok: {}, hint: {}, requeued: {}, checked: false, results: [], startedAt: Date.now() };
+  logEvent("mo_chuc_nang", "luyen_viet_tu"); go("spell");
+}
+ACT.flSpell = function () {
+  var pool = flashPool(), q = srsQueue(pool, SRS_SESSION), ids = {};
+  q.forEach(function (w) { ids[w.id] = 1; });
+  q = q.concat(shuffle(pool.filter(function (w) { return !ids[w.id]; }))).slice(0, SRS_SESSION);   // đến hạn, từ mới, rồi các từ khác
+  startSpell(q, "Luyện viết từ");
+};
+VIEWS.spell = {
+  render: function () {
+    var sp = S.sp; if (!sp) return "";
+    if (sp.idx >= sp.cards.length) return spellResultHtml();
+    var w = WORD[sp.cards[sp.idx]], main = spMain(w), h = sp.hint[sp.idx] || 0, done = sp.checked, ok = sp.ok[sp.idx];
+    var ex = "", re = spBlankRe(main);
+    if (w.example && w.example.search(re) >= 0) ex = esc(w.example.replace(re, "\u0001")).split("\u0001").join('<span class="blank">______</span>');
+    var x = flOf(w.id);
+    return '<div class="card spell"><div class="row between"><button class="backlink" data-act="spExit">' + icon("back", "sm") + ' Thoát</button><span class="small muted">' + esc(sp.title) + " · Từ " + (sp.idx + 1) + "/" + sp.cards.length + "</span></div>" +
+      '<div class="progressbar" style="margin:10px 0 14px;"><div style="width:' + pct(sp.idx, sp.cards.length) + '%"></div></div>' +
+      '<div class="muted small">Viết từ tiếng Anh có nghĩa:</div><div class="sp-mean">' + esc(w.meaning_vi) + "</div>" +
+      '<div class="small muted">' + esc(w.pos || "") + (w.pos ? " · " : "") + esc(w.topic || "") + ' · <span class="pill">' + SRS_BOX_LABEL[srsBox(x)] + "</span></div>" +
+      (ex ? '<div class="qtext" style="margin:12px 0 4px;">' + ex + "</div>" + (w.example_vi ? '<div class="small muted">' + esc(w.example_vi) + "</div>" : "") : "") +
+      '<div class="sp-mask" aria-label="Gợi ý số chữ cái">' + esc(spMask(main, done ? 99 : h)) + "</div>" +
+      '<input type="text" id="spInput" value="' + esc(sp.ans[sp.idx] || "") + '"' + (done ? " disabled" : "") + ' autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh rồi bấm Enter">' +
+      (done ? '<div class="feedback ' + (ok ? "ok" : "bad") + '">' + (ok ? (h ? "Đúng (có dùng gợi ý, chưa tính lên hộp)" : "Chính xác!") : "Đáp án: <b>" + esc(w.word) + "</b>") + "</div>" +
+        '<div class="explain">' + esc(w.word) + " " + esc(w.ipa || "") + (w.pos ? " (" + esc(w.pos) + ")" : "") + ": " + esc(w.meaning_vi) + (w.example ? "\nVí dụ: " + esc(w.example) : "") + "</div>" : "") +
+      '<div class="row end" style="margin-top:14px;gap:8px;flex-wrap:wrap;"><button class="iconbtn" data-act="flSpeak" data-w="' + esc(main) + '">' + icon("sound", "sm") + " Nghe phát âm</button>" +
+      (done ? '<button class="btn" data-act="spNext" id="spNextBtn">Tiếp ' + icon("next", "sm") + "</button>"
+            : '<button class="btn ghost" data-act="spHint">Gợi ý thêm 1 chữ</button><button class="btn secondary" data-act="spGiveUp">Không nhớ</button><button class="btn" data-act="spCheck">Kiểm tra</button>') + "</div>" +
+      '<div class="small muted" style="margin-top:8px;">Bấm Enter để kiểm tra và sang từ tiếp theo. Viết sai: từ sẽ quay lại sau vài từ để viết lại.</div></div>';
+  },
+  after: function () {
+    var i = el("spInput"); if (i && !i.disabled) { i.focus(); }
+    document.onkeydown = function (e) {
+      if (S.view !== "spell" || !S.sp || el("modal-root").innerHTML || e.key !== "Enter") return;
+      e.preventDefault(); if (S.sp.checked) ACT.spNext(); else ACT.spCheck();
+    };
+  }
+};
+function spRecord(ok, ans) {
+  var sp = S.sp, id = sp.cards[sp.idx], w = WORD[id], h = sp.hint[sp.idx] || 0;
+  sp.ans[sp.idx] = ans; sp.ok[sp.idx] = ok; sp.checked = true;
+  srsGrade(id, ok, { hint: h > 0 });
+  sp.results.push({ type: "spell", word: w.word, ipa: w.ipa || "", pos: w.pos || "", meaning: w.meaning_vi, example: w.example || "", options: null, answer: w.word, ans: ans, ok: ok });
+  if (!ok && !sp.requeued[id]) { sp.requeued[id] = 1; sp.cards.splice(Math.min(sp.cards.length, sp.idx + 4), 0, id); }
+  render();
+}
+ACT.spCheck = function () {
+  var sp = S.sp; if (!sp || sp.checked) return;
+  var v = modalVal("spInput").trim(); if (!v) return toast("Bạn hãy gõ từ trước khi kiểm tra");
+  var w = WORD[sp.cards[sp.idx]];
+  spRecord(spAnswers(w).indexOf(spNorm(v)) >= 0, v);
+};
+ACT.spGiveUp = function () { var sp = S.sp; if (!sp || sp.checked) return; spRecord(false, ""); };
+ACT.spHint = function () { var sp = S.sp; if (!sp || sp.checked) return; var v = modalVal("spInput"); sp.ans[sp.idx] = v; sp.hint[sp.idx] = (sp.hint[sp.idx] || 0) + 1; render(); };
+ACT.spNext = function () {
+  var sp = S.sp; if (!sp) return;
+  sp.idx++; sp.checked = false;
+  if (sp.idx >= sp.cards.length) spSave();
+  render();
+};
+ACT.spExit = function () { var sp = S.sp; if (sp && sp.results.length) spSave(); S.sp = null; toast("Đã lưu tiến độ học từ"); go("flash"); };
+function spSave() {
+  var sp = S.sp; if (!sp || sp.saved || !sp.results.length) return; sp.saved = true;
+  var c = sp.results.filter(function (r) { return r.ok; }).length, dur = Math.round((Date.now() - sp.startedAt) / 1000);
+  var h = { id: uid(), at: Date.now(), kind: "vocab", mode: "spell", title: sp.title, durSec: dur, items: sp.results };
+  S.hist.unshift(h); S.hist = S.hist.slice(0, HIST_MAX);
+  addSession({ id: h.id, kind: "vocab", mode: "spell", title: sp.title, total: sp.results.length, correct: c, score: 0, durSec: dur });
+  Sync.touch(true);
+}
+function spellResultHtml() {
+  var sp = S.sp, n = sp.results.length, c = sp.results.filter(function (r) { return r.ok; }).length, wrong = {};
+  sp.results.forEach(function (r) { if (!r.ok) wrong[r.word] = r; });
+  var wl = Object.keys(wrong).map(function (k) { return wrong[k]; });
+  return '<div class="card center"><h2>Kết quả luyện viết từ</h2><div class="scorebig" style="margin:10px 0;">' + c + "/" + n + '</div><div class="muted small">lượt viết đúng</div>' +
+    (wl.length ? '<div class="stack" style="text-align:left;margin-top:12px;"><b>Từ cần viết lại:</b>' + wl.map(function (r) { return '<div class="note-card"><b>' + esc(r.word) + "</b> " + esc(r.ipa) + " - " + esc(r.meaning) + "</div>"; }).join("") + "</div>" : '<p class="muted">Tuyệt vời, bạn viết đúng tất cả!</p>') +
+    '<div class="row" style="justify-content:center;margin-top:14px;gap:8px;flex-wrap:wrap;"><button class="btn secondary" data-act="goFlash">Về Học từ mới</button>' +
+    (wl.length ? '<button class="btn" data-act="spRetry">Viết lại các từ sai</button>' : "") + "</div></div>";
+}
+ACT.spRetry = function () {
+  var sp = S.sp, ids = {}; sp.results.forEach(function (r) { if (!r.ok) ids[r.word] = 1; });
+  startSpell((VOCAB.words || []).filter(function (w) { return ids[w.word]; }), "Viết lại từ sai");
+};
+
+// ---- "Việc nên làm tiếp" trên trang chủ ----------------------------------------------------
+function canUse(act) { return !isTrial() || !!TRIAL_OPEN[act]; }
+function nextTasks() {
+  var out = [];
+  if (canUse("goFlash") && (VOCAB.words || []).length) {
+    var st = srsStats(VOCAB.words);
+    if (st.due) out.push({ ic: "cards", tone: "green", t: "Ôn " + Math.min(st.due, SRS_SESSION) + " thẻ từ đến hạn", d: st.due + " thẻ đến hạn hôm nay · " + st.fresh + " từ chưa học", act: "srsStart" });
+    else if (st.fresh) out.push({ ic: "cards", tone: "green", t: "Học " + Math.min(st.fresh, SRS_SESSION) + " từ mới", d: "Còn " + st.fresh + " từ chưa học, ôn lại theo lịch để nhớ lâu", act: "srsStart" });
+  }
+  if (canUse("goSections")) {
+    var sum = computeSummary(), weak = null, fresh = null;
+    CATS.forEach(function (c) {
+      var s = sum.bySection[c.key];
+      if (!s || !s.t) { if (!fresh) fresh = c; return; }
+      if (s.t >= 5) { var p = pct(s.c, s.t); if (p < 80 && (!weak || p < weak.p)) weak = { c: c, p: p }; }
+    });
+    if (weak) out.push({ ic: "layers", tone: "teal", t: "Luyện dạng: " + weak.c.label, d: "Tỷ lệ đúng " + weak.p + "%, thấp nhất trong các dạng bài", act: "practiceWeak", k: weak.c.key });
+    else if (fresh) out.push({ ic: "layers", tone: "teal", t: "Luyện dạng: " + fresh.label, d: "Bạn chưa luyện dạng bài này", act: "practiceWeak", k: fresh.key });
+  }
+  if (canUse("goReview")) {
+    var nw = wrongIds().length;
+    if (nw) out.push({ ic: "redo", tone: "rose", t: "Làm lại " + nw + " câu còn sai", d: "Các câu bạn trả lời sai và chưa làm đúng lại", act: "goReview" });
+  }
+  if (canUse("goExamList")) {
+    var taken = {}; (S.ud.sessions || []).forEach(function (s) { if (s.kind === "exam" && s.examId) taken[s.examId] = 1; });
+    var nextEx = null;
+    examYears().some(function (y) {
+      if (isTrial() && TRIAL_EXAM_YEARS.indexOf(String(y.year)) < 0) return false;
+      return y.exams.some(function (e) { if (!taken[e.exam_id]) { nextEx = e; return true; } return false; });
+    });
+    if (nextEx) out.push({ ic: "exam", tone: "blue", t: "Thi thử CPA " + nextEx.year + " · " + versionLabel(nextEx.version), d: (nextEx.duration_min || 120) + " phút, chấm điểm theo thang điểm đề thi thật", act: "startYearExam", id: nextEx.exam_id });
+  }
+  return out.slice(0, 4);
+}
+function nextHtml() {
+  var items = nextTasks(), sum = computeSummary(), showAcc = canUse("goSections");
+  if (!items.length && !showAcc) return "";
+  var cards = items.map(function (x) {
+    return '<button class="next-item tone-' + x.tone + '" data-act="' + x.act + '"' + (x.k ? ' data-k="' + esc(x.k) + '"' : "") + (x.id ? ' data-id="' + esc(x.id) + '"' : "") + '><span class="ic">' + icon(x.ic) + '</span><span><span class="t">' + esc(x.t) + '</span><span class="d">' + esc(x.d) + '</span></span><span class="go">' + icon("next", "sm") + "</span></button>";
+  }).join("");
+  var acc = showAcc ? '<div class="next-acc"><div class="small muted" style="margin-bottom:6px;">Tỷ lệ đúng theo dạng bài (gộp luyện tập và thi thử) - bấm để luyện:</div><div class="chips">' + CATS.map(function (c) {
+    var s = sum.bySection[c.key], p = s && s.t ? pct(s.c, s.t) : null;
+    return '<button class="chip acc-chip ' + (p == null ? "" : p >= 75 ? "good" : p >= 50 ? "mid" : "low") + '" data-act="practiceWeak" data-k="' + c.key + '" data-tip="' + (s && s.t ? s.c + "/" + s.t + " lượt đúng" : "Chưa làm") + '">' + esc(c.label) + " <b>" + (p == null ? "-" : p + "%") + "</b></button>";
+  }).join("") + "</div></div>" : "";
+  return '<div class="sec-title"><h3>Việc nên làm tiếp</h3></div><div class="card tight next-card">' + (cards ? '<div class="next-grid">' + cards + "</div>" : "") + acc + "</div>";
+}
 
 // =====================================================================================
 // đánh giá tiến bộ: biểu đồ + lịch sử làm bài
@@ -4677,7 +5286,7 @@ function svgLine(data, opts) {
   return g + "</svg>";
 }
 ACT.goStats = function () { logEvent("mo_chuc_nang", "thong_ke"); go("stats"); };
-var MODE_LABEL = { year: "Đề theo năm", random: "Ngẫu nhiên tổng hợp", quick: "Test nhanh", single: "Ôn luyện câu lẻ", custom: "Đề theo mức độ", sections: "Luyện theo dạng bài", review: "Luyện lại câu sai/cần học lại", redo: "Luyện lại câu sai", notebook: "Từ vở ghi", flashquiz: "Luyện từ mới" };
+var MODE_LABEL = { year: "Đề theo năm", random: "Ngẫu nhiên tổng hợp", quick: "Test nhanh", single: "Ôn luyện câu lẻ", custom: "Đề theo mức độ", sections: "Luyện theo dạng bài", review: "Luyện lại câu sai/cần học lại", redo: "Luyện lại câu sai", notebook: "Từ vở ghi", flashquiz: "Luyện từ mới", spell: "Luyện viết từ" };
 VIEWS.stats = {
   render: function () {
     var sum = computeSummary(), prac = ALL.filter(practiceable), total = prac.length;
