@@ -965,17 +965,6 @@ body.nocopy #modal-root{-webkit-user-select:none; user-select:none;}
 }
 
 /* 07/12/2026: ôn theo lịch, luyện viết từ, việc nên làm tiếp */
-.srs-panel{margin:14px 0 4px;padding:14px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface-2)}
-.srs-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.srs-t{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px}
-.srs-sub{font-size:13px;color:var(--muted);margin-top:2px}
-.srs-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:6px 0 10px}
-.srs-col{display:flex;flex-direction:column;align-items:center;gap:4px}
-.srs-n{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.srs-bar{width:100%;max-width:56px;height:56px;background:var(--surface-3);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
-.srs-bar>div{width:100%;background:var(--accent);border-radius:6px 6px 0 0}
-.srs-col:last-child .srs-bar>div{background:var(--success)}
-.srs-l{font-size:11.5px;color:var(--muted);text-align:center;white-space:nowrap}
 .spell .sp-mean{font-size:24px;font-weight:800;margin:4px 0 6px;line-height:1.3}
 .spell .sp-mask{font-family:ui-monospace,Consolas,monospace;font-size:22px;letter-spacing:3px;margin:14px 0 8px;color:var(--accent);word-break:break-word}
 .spell input#spInput{font-size:18px;padding:12px;width:100%}
@@ -991,7 +980,7 @@ body.nocopy #modal-root{-webkit-user-select:none; user-select:none;}
 .next-acc .chips{gap:6px}
 .acc-chip{font-size:12.5px}
 .acc-chip.good b{color:var(--success)}.acc-chip.mid b{color:#c77700}.acc-chip.low b{color:var(--danger)}
-@media (max-width:640px){.next-grid{grid-template-columns:1fr}.srs-boxes{gap:4px}.srs-l{font-size:10.5px}}
+@media (max-width:640px){.next-grid{grid-template-columns:1fr}}
 
 /* 07/12/2026: bộ công cụ ôn Tiếng Anh (Mẹo, Cấu trúc viết lại câu, Họ từ, Ngữ pháp) */
 .en-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
@@ -4735,12 +4724,11 @@ var EN_WORDFAM = [["(in) ability (dis)ability","enable","(un)able, (dis)abled","
 // =====================================================================================
 // học từ mới: flashcard + bài luyện từ mới
 // =====================================================================================
-var FL_FILTERS = [["all", "Tất cả"], ["due", "Đến hạn ôn"], ["new", "Chưa học"], ["again", "Đánh dấu học lại"], ["wrong", "Hay sai"], ["known", "Đã thuộc"], ["seen", "Đã học"]];
+var FL_FILTERS = [["all", "Tất cả"], ["new", "Chưa học"], ["again", "Đánh dấu học lại"], ["wrong", "Hay sai"], ["known", "Đã thuộc"], ["seen", "Đã học"]];
 function flOf(id) { return (S.ud.flash && S.ud.flash[id]) || null; }
 function flSet(id, patch) { var f = Object.assign({ seen: 0, known: false, again: false, right: 0, wrong: 0 }, flOf(id) || {}, patch, { ts: Date.now() }); S.ud.flash[id] = f; Sync.touch(); return f; }
 function wordPass(w, f) {
   var x = flOf(w.id);
-  if (f === "due") return srsIsDue(x);
   if (f === "new") return !x || !x.seen;
   if (f === "again") return x && x.again;
   if (f === "wrong") return x && x.wrong > 0 && x.wrong >= x.right;
@@ -4768,7 +4756,7 @@ VIEWS.flash = {
     return '<div class="card"><button class="backlink" data-act="goHome">' + icon("back", "sm") + " Về trang chủ</button>" +
       '<h2 style="margin:10px 0 4px;">Học từ mới</h2><p class="muted small">Ngân hàng ' + tot + " từ/cụm từ chuyên ngành thường gặp trong đề thi CPA (kế toán, kiểm toán, thuế, tài chính, quản trị…), mỗi thẻ gồm từ, phiên âm, nghĩa tiếng Việt và câu ví dụ.</p>" +
       '<div class="statgrid" style="margin:10px 0;">' + tile(tot, "Tổng số từ") + tile(known, "Đã thuộc") + tile(again, "Đánh dấu học lại") + tile(pool.length, "Từ trong lựa chọn hiện tại") + "</div>" +
-      '<h4 style="margin:6px 0;">Chọn chủ đề (bỏ trống = tất cả)</h4><div class="chips">' + topics + "</div>" + srsPanelHtml() +
+      '<h4 style="margin:6px 0;">Chọn chủ đề (bỏ trống = tất cả)</h4><div class="chips">' + topics + "</div>" +
       '<h4 style="margin:12px 0 6px;">Lọc theo tiến độ</h4><div class="chips">' + FL_FILTERS.map(function (x) { return '<button class="chip' + (f === x[0] ? " on" : "") + '" data-act="flFilter" data-f="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
       '<div class="fl-modes"><div class="fl-modes-h">Chọn cách học <span class="small muted">(áp dụng cho ' + pool.length + " từ đang lọc ở trên)</span></div><div class=\"fl-modes-g\">" +
       flMode("flStart", "cards", "Học từ mới", "Học bằng thẻ: mặt trước là từ, bấm vào thẻ để lật xem nghĩa tiếng Việt và ví dụ.", pool.length ? "" : "Chưa có từ nào trong lựa chọn") +
@@ -4785,7 +4773,7 @@ function flMode(act, ic, t, d, disabledWhy, on) {
 }
 function flashListHtml(pool) {
   return '<div class="card" id="flListBox"><h3 style="margin:0 0 10px;">Danh sách tất cả các từ mới <span class="small muted">(' + pool.length + ' từ)</span></h3><div class="tablewrap"><table><thead><tr><th>Từ</th><th>Phiên âm</th><th>Nghĩa</th><th>Chủ đề</th><th></th></tr></thead><tbody>' +
-    pool.slice(0, 400).map(function (w) { var x = flOf(w.id) || {}; return "<tr><td><b>" + esc(w.word) + "</b> <span class=\"small muted\">" + esc(w.pos || "") + "</span></td><td class=\"small\">" + esc(w.ipa || "") + "</td><td>" + esc(w.meaning_vi) + '</td><td class="small muted">' + esc(w.topic) + "</td><td>" + (x.known ? '<span class="pill success">Đã thuộc</span>' : x.again ? '<span class="pill warn">Học lại</span>' : "") + ' <span class="small muted nowrap">' + SRS_BOX_LABEL[srsBox(flOf(w.id))] + "</span></td></tr>"; }).join("") +
+    pool.slice(0, 400).map(function (w) { var x = flOf(w.id) || {}; return "<tr><td><b>" + esc(w.word) + "</b> <span class=\"small muted\">" + esc(w.pos || "") + "</span></td><td class=\"small\">" + esc(w.ipa || "") + "</td><td>" + esc(w.meaning_vi) + '</td><td class="small muted">' + esc(w.topic) + "</td><td>" + (x.known ? '<span class="pill success">Đã thuộc</span>' : x.again ? '<span class="pill warn">Học lại</span>' : "") + "</td></tr>"; }).join("") +
     "</tbody></table></div>" + (pool.length > 400 ? '<p class="small muted">Hiển thị 400 từ đầu tiên.</p>' : "") + "</div>";
 }
 ACT.flTopic = function (t) { var k = t.getAttribute("data-t"); S.flTopics[k] = !S.flTopics[k]; render(); };
@@ -4798,7 +4786,7 @@ ACT.flStart = function () {
 };
 function flashCardView() {
   var fl = S.fl, w = WORD[fl.cards[fl.idx]], x = flOf(w.id) || {};
-  return '<div class="card"><div class="row between"><button class="backlink" data-act="flExit">' + icon("back", "sm") + ' Xong</button><span class="small muted">' + (fl.srs ? "Ôn theo lịch · " : "") + "Thẻ " + (fl.idx + 1) + "/" + fl.cards.length + " · " + esc(w.topic) + ' · <span class="pill">' + SRS_BOX_LABEL[srsBox(x)] + "</span></span></div>" +
+  return '<div class="card"><div class="row between"><button class="backlink" data-act="flExit">' + icon("back", "sm") + ' Xong</button><span class="small muted">' + "Thẻ " + (fl.idx + 1) + "/" + fl.cards.length + " · " + esc(w.topic) + "</span></div>" +
     '<div class="progressbar" style="margin:10px 0 14px;"><div style="width:' + pct(fl.idx + 1, fl.cards.length) + '%"></div></div>' +
     '<div class="flash' + (fl.flipped ? " flipped" : "") + '" data-act="flFlip"><div class="inner">' +
     '<div class="face front"><div class="word">' + esc(w.word) + '</div><div class="ipa">' + esc(w.pos ? "(" + w.pos + ") " : "") + esc(w.ipa || "") + '</div><div class="fl-hint">' + icon("redo", "sm") + ' Click vào chỗ bất kỳ trên thẻ để lật mặt sau học nghĩa tiếng Việt</div></div>' +
@@ -4816,9 +4804,8 @@ function flashKeys() {
 ACT.flFlip = function () { var fl = S.fl; fl.flipped = !fl.flipped; var c = document.querySelector(".flash"); if (c) c.classList.toggle("flipped", fl.flipped); var id = fl.cards[fl.idx]; flSet(id, { seen: ((flOf(id) || {}).seen || 0) + (fl.flipped ? 1 : 0) }); };
 ACT.flNext = function () { var fl = S.fl; if (fl.idx < fl.cards.length - 1) { fl.idx++; fl.flipped = false; render(); } else ACT.flExit(); };
 ACT.flPrev = function () { var fl = S.fl; if (fl.idx > 0) { fl.idx--; fl.flipped = false; render(); } };
-// 07/12/2026: "Đã thuộc"/"Chưa nhớ" đồng thời cập nhật lịch ôn (09b_srs.js)
-ACT.flKnown = function () { var id = S.fl.cards[S.fl.idx]; srsGrade(id, true); flSet(id, { known: true, again: false }); ACT.flNext(); };
-ACT.flAgain = function () { var id = S.fl.cards[S.fl.idx]; srsGrade(id, false); srsRequeue(id); ACT.flNext(); };
+ACT.flKnown = function () { var id = S.fl.cards[S.fl.idx]; flSet(id, { known: true, again: false, seen: Math.max(1, (flOf(id) || {}).seen || 0) }); ACT.flNext(); };
+ACT.flAgain = function () { var id = S.fl.cards[S.fl.idx]; flSet(id, { again: true, known: false, seen: Math.max(1, (flOf(id) || {}).seen || 0) }); ACT.flNext(); };
 ACT.flExit = function () { S.fl = null; toast("Đã lưu tiến độ học từ"); render(); };
 // ---- đọc phát âm (07/12/2026): chọn đúng giọng tiếng Anh có trên máy, chờ danh sách giọng tải xong (điện thoại tải chậm),
 // không bấm "huỷ" trước khi đọc nếu không cần (Chrome hay bỏ câu đọc ngay sau lệnh huỷ). Không đọc được -> hộp thoại hướng dẫn
@@ -4967,7 +4954,7 @@ VIEWS.flashquiz = {
 };
 function fqRecord(ok) {
   var fq = S.fq, q = fq.qs[fq.idx]; fq.ok[fq.idx] = ok;
-  if (!q.w.custom) srsGrade(q.wid, ok);   // 07/12/2026: cập nhật lịch ôn theo kết quả
+  if (!q.w.custom) vocabGrade(q.wid, ok);
   render();
 }
 ACT.fqPick = function (t) { var fq = S.fq, q = fq.qs[fq.idx]; if (fq.ans[fq.idx] != null) return; var o = q.options[+t.getAttribute("data-i")]; fq.ans[fq.idx] = o; fqRecord(o === q.answer); };
@@ -5007,90 +4994,32 @@ ACT.fqMark = function () { var q = S.fq.qs[S.fq.idx]; flSet(q.wid, { again: true
 ACT.fqRetryWrong = function () { var fq = S.fq; startFlashQuiz(fq.qs.filter(function (q, i) { return !fq.ok[i]; }).map(function (q) { return q.w; }), "Luyện lại từ sai"); };
 
 // =====================================================================================
-// 07/12/2026: ôn từ vựng theo lịch (6 hộp, kiểu Leitner) + Luyện viết từ + "Việc nên làm tiếp" trên trang chủ
-// Dữ liệu lưu thêm trong S.ud.flash[id]: b = hộp (0 = chưa học, 1..5), due = thời điểm đến hạn ôn (ms).
-// Tài khoản cũ chưa có b/due: suy ra từ known/seen/ts (không mất tiến độ cũ).
+// 07/12/2026: Luyện viết từ + "Việc nên làm tiếp" trên trang chủ
+// (phần "Ôn từ theo lịch / hộp thẻ" đã bỏ theo yêu cầu người dùng ngày 07/12/2026 - không thêm lại)
 // =====================================================================================
-var SRS_DAYS = [0, 1, 3, 7, 16, 35];                 // đúng -> lên hộp, lần ôn sau cách bao nhiêu ngày
-var SRS_BOX_LABEL = ["Mới", "Hộp 1", "Hộp 2", "Hộp 3", "Hộp 4", "Thuộc lâu"];
-var SRS_RETRY_MS = 10 * 60 * 1000;                     // sai -> gặp lại sau 10 phút
-var SRS_SESSION = 20;                                   // số thẻ mỗi lượt ôn
-function srsBox(x) { if (!x) return 0; if (typeof x.b === "number") return x.b; if (x.known) return 3; if (x.seen || x.right || x.wrong) return 1; return 0; }
-function srsDue(x) {
-  if (!x) return 0; if (typeof x.due === "number") return x.due;
-  var b = srsBox(x); if (!b || x.again) return 0;
-  return (x.ts || 0) + SRS_DAYS[b] * 864e5;
+var VOCAB_SESSION = 20;   // số từ mỗi lượt
+// ghi kết quả 1 lần trả lời từ vựng (giữ nguyên cách lưu cũ: right/wrong, đánh dấu học lại khi sai)
+function vocabGrade(id, ok) {
+  var x = flOf(id) || {}, seen = Math.max(1, x.seen || 0);
+  return flSet(id, ok ? { right: (x.right || 0) + 1, seen: seen } : { wrong: (x.wrong || 0) + 1, again: true, known: false, seen: seen });
 }
-function srsTodayEnd() { var d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); }
-function srsIsDue(x) { return srsBox(x) > 0 && srsDue(x) <= srsTodayEnd(); }
-// ghi kết quả 1 lần ôn. opt.hint: có dùng gợi ý -> đúng cũng không lên hộp
-function srsGrade(id, ok, opt) {
-  opt = opt || {};
-  var x = flOf(id) || {}, b = srsBox(x), now = Date.now(), seen = Math.max(1, x.seen || 0), patch;
-  if (ok) {
-    var adv = !opt.hint && (!b || srsDue(x) <= srsTodayEnd());   // học trước hạn thì giữ nguyên hộp
-    var nb = adv ? Math.min(5, b + 1) : Math.max(1, b);
-    patch = { b: nb, due: adv || typeof x.due !== "number" ? now + SRS_DAYS[nb] * 864e5 : x.due, right: (x.right || 0) + 1, seen: seen };
-    if (nb >= 3) { patch.known = true; patch.again = false; }
-  } else {
-    patch = { b: 1, due: now + SRS_RETRY_MS, wrong: (x.wrong || 0) + 1, again: true, known: false, seen: seen };
-  }
-  return flSet(id, patch);
+// thứ tự ưu tiên: từ đánh dấu học lại / hay sai -> từ chưa học -> các từ còn lại (ngẫu nhiên trong từng nhóm)
+function vocabPriority(words) {
+  var rank = function (w) { var x = flOf(w.id); if (x && (x.again || (x.wrong || 0) > (x.right || 0))) return 0; if (!x || !x.seen) return 1; return x.known ? 3 : 2; };
+  return shuffle(words).sort(function (a, b) { return rank(a) - rank(b); });
 }
-function srsWords() {   // theo chủ đề đang chọn ở trang Học từ mới (không chọn = tất cả)
-  var sel = S.flTopics || {}, anyT = Object.keys(sel).some(function (k) { return sel[k]; });
-  return (VOCAB.words || []).filter(function (w) { return !anyT || sel[w.topic]; });
-}
-function srsStats(words) {
-  var r = { due: 0, fresh: 0, boxes: [0, 0, 0, 0, 0, 0], next: 0 };
-  (words || []).forEach(function (w) {
-    var x = flOf(w.id), b = srsBox(x); r.boxes[b]++;
-    if (!b) r.fresh++; else if (srsIsDue(x)) r.due++; else { var d = srsDue(x); if (!r.next || d < r.next) r.next = d; }
-  });
+function vocabCounts() {
+  var r = { again: 0, fresh: 0 };
+  (VOCAB.words || []).forEach(function (w) { var x = flOf(w.id); if (x && x.again) r.again++; else if (!x || !x.seen) r.fresh++; });
   return r;
 }
-// danh sách thẻ cho 1 lượt ôn: thẻ đến hạn (đến hạn sớm nhất trước), sau đó bù bằng từ chưa học
-function srsQueue(words, n) {
-  n = n || SRS_SESSION;
-  var due = words.filter(function (w) { return srsIsDue(flOf(w.id)); }).sort(function (a, b) { return srsDue(flOf(a.id)) - srsDue(flOf(b.id)); });
-  var fresh = words.filter(function (w) { return !srsBox(flOf(w.id)); });
-  return due.slice(0, n).concat(fresh.slice(0, Math.max(0, n - due.length)));
-}
-function srsWhen(ts) {
-  var days = Math.ceil((ts - Date.now()) / 864e5);
-  return days <= 1 ? "ngày mai" : days + " ngày nữa";
-}
-function srsPanelHtml() {
-  var st = srsStats(srsWords()), max = Math.max.apply(null, st.boxes.concat([1]));
-  var cols = st.boxes.map(function (v, i) {
-    return '<div class="srs-col"><div class="srs-n">' + v + '</div><div class="srs-bar"><div style="height:' + (v ? Math.max(8, Math.round(Math.sqrt(v / max) * 100)) : 0) + '%"></div></div><div class="srs-l">' + SRS_BOX_LABEL[i] + "</div></div>";
-  }).join("");
-  var can = st.due + st.fresh > 0;
-  return '<div class="srs-panel"><div class="srs-head"><div><div class="srs-t">' + icon("clock", "sm") + " Ôn tập theo lịch</div>" +
-    '<div class="srs-sub">' + (st.due ? "<b>" + st.due + "</b> thẻ đến hạn ôn hôm nay" : "Không có thẻ nào đến hạn hôm nay") + " · <b>" + st.fresh + "</b> từ chưa học" +
-    (!st.due && st.next ? " · lần ôn tiếp theo: " + srsWhen(st.next) : "") + "</div></div>" +
-    '<div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn" data-act="srsStart"' + (can ? "" : " disabled") + ">" + icon("cards", "sm") + " Ôn bằng thẻ</button>" +
-    '<button class="btn secondary" data-act="srsSpell"' + (can ? "" : " disabled") + ">" + icon("edit", "sm") + " Ôn bằng viết từ</button></div></div>" +
-    '<div class="srs-boxes">' + cols + "</div>" +
-    '<div class="small muted">Mỗi lượt ' + SRS_SESSION + " thẻ, ưu tiên thẻ đến hạn rồi tới từ mới. Nhớ đúng: thẻ lên hộp cao hơn và lâu hơn mới gặp lại (1, 3, 7, 16, 35 ngày). Chưa nhớ: thẻ về Hộp 1 và quay lại sau 10 phút.</div></div>";
-}
-ACT.srsStart = function () {
-  var q = srsQueue(srsWords());
-  if (!q.length) return toast("Bạn đã ôn hết thẻ đến hạn hôm nay");
+function vocabCards(words) {
   S.flTopics = S.flTopics || {};
-  S.fl = { active: true, srs: true, cards: q.map(function (w) { return w.id; }), idx: 0, flipped: false, again: {} };
-  logEvent("mo_chuc_nang", "on_tu_theo_lich"); go("flash");
-};
-ACT.srsSpell = function () {
-  var q = srsQueue(srsWords());
-  if (!q.length) return toast("Bạn đã ôn hết thẻ đến hạn hôm nay");
-  startSpell(q, "Ôn từ theo lịch - viết từ");
-};
-// trong lượt ôn theo lịch: thẻ "chưa nhớ" quay lại sau vài thẻ (1 lần)
-function srsRequeue(id) {
-  var fl = S.fl; if (!fl || !fl.srs || fl.again[id]) return;
-  fl.again[id] = 1; fl.cards.splice(Math.min(fl.cards.length, fl.idx + 4), 0, id);
+  S.fl = { active: true, cards: words.slice(0, VOCAB_SESSION).map(function (w) { return w.id; }), idx: 0, flipped: false };
+  go("flash");
 }
+ACT.vocabAgain = function () { var ws = (VOCAB.words || []).filter(function (w) { var x = flOf(w.id); return x && x.again; }); if (!ws.length) return ACT.goFlash(); logEvent("mo_chuc_nang", "on_tu_hoc_lai"); vocabCards(shuffle(ws)); };
+ACT.vocabNew = function () { var ws = (VOCAB.words || []).filter(function (w) { var x = flOf(w.id); return !x || !x.seen; }); if (!ws.length) return ACT.goFlash(); logEvent("mo_chuc_nang", "hoc_tu_moi_goi_y"); vocabCards(shuffle(ws)); };
 
 // ---- Luyện viết từ --------------------------------------------------------------------------
 var SP_US = [[/isation/g, "ization"], [/isabl/g, "izabl"], [/labour/g, "labor"], [/judgement/g, "judgment"], [/instalment/g, "installment"], [/ageing/g, "aging"],
@@ -5126,10 +5055,7 @@ function startSpell(words, title) {
   logEvent("mo_chuc_nang", "luyen_viet_tu"); go("spell");
 }
 ACT.flSpell = function () {
-  var pool = flashPool(), q = srsQueue(pool, SRS_SESSION), ids = {};
-  q.forEach(function (w) { ids[w.id] = 1; });
-  q = q.concat(shuffle(pool.filter(function (w) { return !ids[w.id]; }))).slice(0, SRS_SESSION);   // đến hạn, từ mới, rồi các từ khác
-  startSpell(q, "Luyện viết từ");
+  startSpell(vocabPriority(flashPool()).slice(0, VOCAB_SESSION), "Luyện viết từ");
 };
 VIEWS.spell = {
   render: function () {
@@ -5138,15 +5064,14 @@ VIEWS.spell = {
     var w = WORD[sp.cards[sp.idx]], main = spMain(w), h = sp.hint[sp.idx] || 0, done = sp.checked, ok = sp.ok[sp.idx];
     var ex = "", re = spBlankRe(main);
     if (w.example && w.example.search(re) >= 0) ex = esc(w.example.replace(re, "\u0001")).split("\u0001").join('<span class="blank">______</span>');
-    var x = flOf(w.id);
     return '<div class="card spell"><div class="row between"><button class="backlink" data-act="spExit">' + icon("back", "sm") + ' Thoát</button><span class="small muted">' + esc(sp.title) + " · Từ " + (sp.idx + 1) + "/" + sp.cards.length + "</span></div>" +
       '<div class="progressbar" style="margin:10px 0 14px;"><div style="width:' + pct(sp.idx, sp.cards.length) + '%"></div></div>' +
       '<div class="muted small">Viết từ tiếng Anh có nghĩa:</div><div class="sp-mean">' + esc(w.meaning_vi) + "</div>" +
-      '<div class="small muted">' + esc(w.pos || "") + (w.pos ? " · " : "") + esc(w.topic || "") + ' · <span class="pill">' + SRS_BOX_LABEL[srsBox(x)] + "</span></div>" +
+      '<div class="small muted">' + esc(w.pos || "") + (w.pos ? " · " : "") + esc(w.topic || "") + "</div>" +
       (ex ? '<div class="qtext" style="margin:12px 0 4px;">' + ex + "</div>" + (w.example_vi ? '<div class="small muted">' + esc(w.example_vi) + "</div>" : "") : "") +
       '<div class="sp-mask" aria-label="Gợi ý số chữ cái">' + esc(spMask(main, done ? 99 : h)) + "</div>" +
       '<input type="text" id="spInput" value="' + esc(sp.ans[sp.idx] || "") + '"' + (done ? " disabled" : "") + ' autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh rồi bấm Enter">' +
-      (done ? '<div class="feedback ' + (ok ? "ok" : "bad") + '">' + (ok ? (h ? "Đúng (có dùng gợi ý, chưa tính lên hộp)" : "Chính xác!") : "Đáp án: <b>" + esc(w.word) + "</b>") + "</div>" +
+      (done ? '<div class="feedback ' + (ok ? "ok" : "bad") + '">' + (ok ? (h ? "Đúng (có dùng gợi ý)" : "Chính xác!") : "Đáp án: <b>" + esc(w.word) + "</b>") + "</div>" +
         '<div class="explain">' + esc(w.word) + " " + esc(w.ipa || "") + (w.pos ? " (" + esc(w.pos) + ")" : "") + ": " + esc(w.meaning_vi) + (w.example ? "\nVí dụ: " + esc(w.example) : "") + "</div>" : "") +
       '<div class="row end" style="margin-top:14px;gap:8px;flex-wrap:wrap;"><button class="iconbtn" data-act="flSpeak" data-w="' + esc(main) + '">' + icon("sound", "sm") + " Nghe phát âm</button>" +
       (done ? '<button class="btn" data-act="spNext" id="spNextBtn">Tiếp ' + icon("next", "sm") + "</button>"
@@ -5164,7 +5089,7 @@ VIEWS.spell = {
 function spRecord(ok, ans) {
   var sp = S.sp, id = sp.cards[sp.idx], w = WORD[id], h = sp.hint[sp.idx] || 0;
   sp.ans[sp.idx] = ans; sp.ok[sp.idx] = ok; sp.checked = true;
-  srsGrade(id, ok, { hint: h > 0 });
+  vocabGrade(id, ok);
   sp.results.push({ type: "spell", word: w.word, ipa: w.ipa || "", pos: w.pos || "", meaning: w.meaning_vi, example: w.example || "", options: null, answer: w.word, ans: ans, ok: ok });
   if (!ok && !sp.requeued[id]) { sp.requeued[id] = 1; sp.cards.splice(Math.min(sp.cards.length, sp.idx + 4), 0, id); }
   render();
@@ -5211,9 +5136,9 @@ function canUse(act) { return !isTrial() || !!TRIAL_OPEN[act]; }
 function nextTasks() {
   var out = [];
   if (canUse("goFlash") && (VOCAB.words || []).length) {
-    var st = srsStats(VOCAB.words);
-    if (st.due) out.push({ ic: "cards", tone: "green", t: "Ôn " + Math.min(st.due, SRS_SESSION) + " thẻ từ đến hạn", d: st.due + " thẻ đến hạn hôm nay · " + st.fresh + " từ chưa học", act: "srsStart" });
-    else if (st.fresh) out.push({ ic: "cards", tone: "green", t: "Học " + Math.min(st.fresh, SRS_SESSION) + " từ mới", d: "Còn " + st.fresh + " từ chưa học, ôn lại theo lịch để nhớ lâu", act: "srsStart" });
+    var vc = vocabCounts();
+    if (vc.again) out.push({ ic: "cards", tone: "green", t: "Ôn lại " + Math.min(vc.again, VOCAB_SESSION) + " từ chưa nhớ", d: vc.again + " từ bạn đánh dấu học lại hoặc trả lời sai", act: "vocabAgain" });
+    else if (vc.fresh) out.push({ ic: "cards", tone: "green", t: "Học " + Math.min(vc.fresh, VOCAB_SESSION) + " từ mới", d: "Còn " + vc.fresh + " từ chưa học trong ngân hàng từ vựng", act: "vocabNew" });
   }
   if (canUse("goSections")) {
     var sum = computeSummary(), weak = null, fresh = null;
