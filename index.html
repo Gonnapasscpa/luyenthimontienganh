@@ -4458,9 +4458,86 @@ ACT.flPrev = function () { var fl = S.fl; if (fl.idx > 0) { fl.idx--; fl.flipped
 ACT.flKnown = function () { var id = S.fl.cards[S.fl.idx]; flSet(id, { known: true, again: false, seen: Math.max(1, (flOf(id) || {}).seen || 0) }); ACT.flNext(); };
 ACT.flAgain = function () { var id = S.fl.cards[S.fl.idx]; flSet(id, { again: true, known: false, seen: Math.max(1, (flOf(id) || {}).seen || 0) }); ACT.flNext(); };
 ACT.flExit = function () { S.fl = null; toast("Đã lưu tiến độ học từ"); render(); };
+// ---- đọc phát âm (07/12/2026): chọn đúng giọng tiếng Anh có trên máy, chờ danh sách giọng tải xong (điện thoại tải chậm),
+// không bấm "huỷ" trước khi đọc nếu không cần (Chrome hay bỏ câu đọc ngay sau lệnh huỷ). Không đọc được -> hộp thoại hướng dẫn
+// theo đúng nguyên nhân (mở trong Zalo/Facebook, máy chưa có giọng đọc tiếng Anh...) thay vì chỉ báo "không hỗ trợ".
+var TTS = { voice: null };
+function ttsOk() { return typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined"; }
+function ttsPickVoice() {
+  if (!ttsOk()) return null;
+  var vs = []; try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
+  var norm = function (v) { return String(v.lang || "").replace("_", "-").toLowerCase(); };
+  var en = vs.filter(function (v) { return /^en(-|$)/.test(norm(v)); });
+  var pref = ["en-gb", "en-us", "en-au", "en-ie", "en-ca", "en-in"];
+  for (var i = 0; i < pref.length; i++) { var m = en.filter(function (v) { return norm(v) === pref[i]; }); if (m.length) return m[0]; }
+  return en[0] || null;
+}
+(function () {
+  if (!ttsOk()) return;
+  var up = function () { TTS.voice = ttsPickVoice() || TTS.voice; };
+  try { up(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", up); else speechSynthesis.onvoiceschanged = up; } catch (e) {}
+})();
+// web đang mở bên trong ứng dụng khác (Zalo, Facebook, Messenger...) -> trả về tên ứng dụng
+function inAppName() {
+  var ua = navigator.userAgent || "";
+  if (/Zalo/i.test(ua)) return "Zalo";
+  if (/Messenger|FBAN\/MessengerForiOS|FB_IAB\/MESSENGER/i.test(ua)) return "Messenger";
+  if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return "Facebook";
+  if (/Instagram/i.test(ua)) return "Instagram";
+  if (/TikTok|musical_ly|BytedanceWebview/i.test(ua)) return "TikTok";
+  if (/\bLine\//i.test(ua)) return "Line";
+  if (/Android/i.test(ua) && /; wv\)/.test(ua)) return "ứng dụng đang dùng";
+  if (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//i.test(ua)) return "ứng dụng đang dùng";
+  return "";
+}
+function siteLink() { return location.origin + location.pathname; }
+function ttsHelp(reason) {
+  var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1), android = /Android/i.test(ua);
+  var app = inAppName(), body;
+  if (app) {
+    body = '<p>Bạn đang mở web bên trong <b>' + esc(app) + '</b>. Trình duyệt có sẵn trong ' + esc(app) + ' không có chức năng đọc phát âm.</p>' +
+      '<p>Bạn hãy mở web bằng <b>' + (ios ? "Safari" : android ? "Chrome" : "Chrome hoặc Safari") + '</b>:</p><ul class="small" style="margin:6px 0 12px 18px;">' +
+      (ios ? '<li>Bấm nút <b>...</b> hoặc biểu tượng chia sẻ ở góc màn hình, chọn <b>Mở bằng Safari / Mở trong trình duyệt</b>.</li>'
+           : '<li>Bấm nút <b>⋮</b> hoặc <b>...</b> ở góc trên bên phải, chọn <b>Mở bằng trình duyệt</b> (hoặc "Mở trong Chrome").</li>') +
+      '<li>Hoặc bấm nút <b>Mở bằng ' + (ios ? "Safari" : "Chrome") + '</b> bên dưới.</li></ul>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap;">' +
+      // nút mở thẳng trình duyệt: Android dùng intent (Chrome), iPhone dùng x-safari-https (iOS 17 trở lên). Ứng dụng chặn thì dùng "Sao chép link".
+      (android ? '<a class="btn" href="intent://' + esc(location.host + location.pathname) + '#Intent;scheme=https;package=com.android.chrome;end">Mở bằng Chrome</a>' : "") +
+      (ios ? '<a class="btn" href="x-safari-https://' + esc(location.host + location.pathname) + '">Mở bằng Safari</a>' : "") +
+      '<button class="btn secondary" data-act="ttsCopyLink">Sao chép link</button><button class="btn secondary" data-act="closeModal">Đóng</button></div>' +
+      '<div class="small muted" style="margin-top:8px;">Nếu bấm nút mở trình duyệt mà không có gì xảy ra (một số ứng dụng chặn), hãy bấm Sao chép link rồi dán vào ' + (ios ? "Safari" : "Chrome") + '.</div>';
+  } else if (reason === "no_voice" || reason === "synthesis-unavailable" || reason === "language-unavailable" || reason === "voice-unavailable") {
+    body = '<p>Điện thoại của bạn chưa có <b>giọng đọc tiếng Anh</b> nên web không phát âm được.</p><ul class="small" style="margin:6px 0 12px 18px;">' +
+      (ios ? '<li>Kiểm tra âm lượng và nút gạt im lặng ở cạnh máy.</li><li>Vào <b>Cài đặt &gt; Trợ năng &gt; Nội dung được đọc &gt; Giọng nói &gt; Tiếng Anh</b>, tải một giọng tiếng Anh.</li>'
+           : '<li>Kiểm tra âm lượng điện thoại.</li><li>Vào CH Play, cài hoặc cập nhật <b>Dịch vụ lời nói của Google</b> (Speech Services by Google).</li><li>Vào <b>Cài đặt</b>, tìm <b>Chuyển văn bản thành giọng nói</b>, chọn công cụ của Google và tải dữ liệu giọng <b>English</b>.</li>') +
+      '<li>Làm xong, tải lại trang web rồi bấm Nghe phát âm.</li></ul><div class="row"><button class="btn secondary" data-act="closeModal">Đóng</button></div>';
+  } else {
+    body = '<p>Trình duyệt đang dùng không đọc được phát âm.</p><ul class="small" style="margin:6px 0 12px 18px;"><li>Hãy mở web bằng <b>Chrome</b> (Android) hoặc <b>Safari</b> (iPhone) bản mới nhất.</li><li>Kiểm tra âm lượng điện thoại.</li></ul>' +
+      '<div class="row" style="gap:8px;"><button class="btn secondary" data-act="ttsCopyLink">Sao chép link</button><button class="btn secondary" data-act="closeModal">Đóng</button></div>';
+  }
+  openModal('<h3>Chưa nghe được phát âm</h3>' + body, { noFocus: true });
+  try { logEvent("phat_am_loi", (app ? "inapp:" + app : reason || "unsupported")); } catch (e) {}
+}
+ACT.ttsCopyLink = function (t) {
+  var v = siteLink(), ok = function () { t.textContent = "Đã chép"; toast("Đã sao chép link web"); };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(ok, function () { toast(v, 7000); }); return; } } catch (e) {}
+  toast(v, 7000);
+};
 ACT.flSpeak = function (t) {
-  try { var u = new SpeechSynthesisUtterance(t.getAttribute("data-w")); u.lang = "en-GB"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
-  catch (e) { toast("Trình duyệt không hỗ trợ đọc phát âm"); }
+  var w = t.getAttribute("data-w") || "";
+  if (!ttsOk()) { ttsHelp(); return; }
+  try {
+    var u = new SpeechSynthesisUtterance(w), v = TTS.voice || ttsPickVoice(), started = false, failed = false;
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+    u.rate = 0.9;
+    u.onstart = function () { started = true; };
+    u.onerror = function (e) { var er = e && e.error; if (er === "interrupted" || er === "canceled") return; failed = true; ttsHelp(er); };
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    speechSynthesis.speak(u);
+    // một số máy Android không có giọng đọc: không phát ra tiếng và cũng không báo lỗi
+    setTimeout(function () { if (!started && !failed && !speechSynthesis.speaking && !(TTS.voice || ttsPickVoice())) ttsHelp("no_voice"); }, 2500);
+  } catch (e) { ttsHelp(); }
 };
 ACT.flNote = function (t) {
   var w = WORD[t.getAttribute("data-id")]; if (!w) return;
