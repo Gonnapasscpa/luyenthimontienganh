@@ -4596,12 +4596,30 @@ function enStructChip(it) {
   var s = enStructOf(it); if (!s) return "";
   return '<button class="chip en-chip" data-act="enGoStruct" data-k="' + s.k + '">' + icon("layers", "sm") + " Cấu trúc: " + esc(s.t) + " · xem công thức</button>";
 }
+// 07/12/2026: bấm từ lời giải (đang làm bài/xem kết quả) -> mở hộp thoại ngay tại chỗ, không rời trang để bài làm vẫn còn nguyên khi đóng
 ACT.enGoStruct = function (t) {
-  S.enHL = t.getAttribute("data-k"); S.tipsSubj = "tienganh"; S.guideTab = "vietlai";
+  var k = t.getAttribute("data-k");
+  if (S.view !== "tips" && S.view !== "guide") { enStructModal(k); return; }
+  enOpenStructTab(k);
+};
+function enStructModal(k) {
+  var x = enStructData().filter(function (d) { return d.s.k === k; })[0]; if (!x) return;
+  var ys = Object.keys(x.years).sort().reverse();
+  var ex = x.cpa.slice().sort(function (a, b) { return String(b._exam.year).localeCompare(String(a._exam.year)); }).slice(0, 3);
+  openModal('<h3>' + esc(x.s.t) + '</h3><div class="small muted" style="margin:-6px 0 10px;">' + (x.cpa.length ? "Ra đề " + x.cpa.length + " lần · " + ys.length + " năm · gần nhất " + ys[0] : "") + "</div>" +
+    '<div class="en-formula">' + x.s.f.split(" · ").map(function (l) { return "<div>" + esc(l) + "</div>"; }).join("") + "</div>" +
+    (x.s.tip ? '<div class="small muted" style="margin:8px 0;">' + icon("info", "sm") + " " + esc(x.s.tip) + "</div>" : "") +
+    (ex.length ? '<div class="en-exs"><div class="small muted">Ví dụ trong đề thi CPA:</div>' + ex.map(function (it) { return '<div class="en-ex"><span class="pill">' + esc(it._exam.year) + "</span> " + esc(String(it.prompt).split("\n")[0]) + '<div class="en-ex-a">→ ' + esc(it.answer) + "</div></div>"; }).join("") + "</div>" : "") +
+    '<div class="row end" style="margin-top:14px;gap:8px;flex-wrap:wrap;">' + (NO_BACK[S.view] ? "" : '<button class="btn secondary" data-act="enOpenStructTab" data-k="' + esc(k) + '">Xem bảng tất cả cấu trúc</button>') + '<button class="btn" data-act="closeModal">Đóng, quay lại bài</button></div>' +
+    '<div class="small muted" style="margin-top:8px;">Bài đang làm vẫn được giữ nguyên khi đóng hộp thoại này.</div>', { wide: true, noFocus: true });
+}
+ACT.enOpenStructTab = function (t) { enOpenStructTab(t.getAttribute("data-k")); };
+function enOpenStructTab(k) {
+  S.enHL = k; S.tipsSubj = "tienganh"; S.guideTab = "vietlai";
   if (el("modal-root").innerHTML) closeModal();
   go("tips");
   setTimeout(function () { var x = el("st-" + S.enHL); if (x) { x.open = true; x.classList.add("en-hl"); if (x.scrollIntoView) x.scrollIntoView({ behavior: "smooth", block: "center" }); } }, 60);
-};
+}
 
 // ---- 3. Họ từ ------------------------------------------------------------------------------
 var EN_FAM_IDX = null;
